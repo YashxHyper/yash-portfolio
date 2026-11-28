@@ -499,6 +499,14 @@ section[id]{scroll-margin-top:92px}
 .btn{min-height:48px}
 .fbtn{min-height:44px}
 #charCompanion{width:224px;height:284px;pointer-events:none;cursor:pointer;transform-origin:50% 100%}
+#charHolo{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;pointer-events:none;transition:opacity .5s}
+#charHolo svg{width:56%;max-width:128px;height:auto;opacity:.92;filter:drop-shadow(0 0 12px rgba(58,224,255,.5));animation:holoBob 2.2s ease-in-out infinite}
+#charHolo .holo-bar{width:60%;height:5px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+#charHolo .holo-bar i{display:block;height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#3ae0ff,#c6ff3a);transition:width .35s ease}
+#charLoadTxt{font-family:'JetBrains Mono',monospace;font-size:.52rem;letter-spacing:.13em;color:#3ae0ff;text-shadow:0 0 8px rgba(58,224,255,.6);white-space:nowrap}
+#charCompanion.ready:not(.nogl) #charHolo{opacity:0}
+#charCompanion.staticdock{left:auto;top:auto;right:10px;bottom:12px;transform:none!important}
+@keyframes holoBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 #charBubble{position:absolute;bottom:calc(100% + 14px);left:50%;transform:translate(-50%,10px) scale(.92);width:max-content;max-width:min(232px,66vw);padding:11px 15px;border-radius:18px;background:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.07));border:1px solid rgba(255,255,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 16px 34px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);color:#fff;font-weight:700;font-size:.85rem;line-height:1.4;text-align:center;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:6}
 #charBubble.show{opacity:1;transform:translate(-50%,0) scale(1)}
 #charBubble::after{content:"";position:absolute;left:50%;bottom:-7px;width:14px;height:14px;transform:translateX(-50%) rotate(45deg);background:rgba(30,30,48,.88);border-right:1px solid rgba(255,255,255,.5);border-bottom:1px solid rgba(255,255,255,.5)}
@@ -558,6 +566,20 @@ section[id]{scroll-margin-top:92px}
 .thumb-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:66px;height:66px;border-radius:50%;background:var(--lime);display:grid;place-items:center;color:#0b0b08;z-index:2;box-shadow:0 12px 28px rgba(0,0,0,.5);animation:thumbPulse 1.6s ease-in-out infinite}
 .thumb-play svg{width:25px;height:25px;margin-left:3px}
 .work-card:hover .thumb-play{transform:translate(-50%,-50%) scale(1.08)}
+/* ===== AUTOPLAY TILE PREVIEWS (Canva-style: silent loop in the tile,
+   tap opens the lightbox from the start, with sound) ===== */
+.work-card .thumb .thumb-preview{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;opacity:0;transition:opacity .45s;background:#000;pointer-events:none}
+.work-card.portrait .thumb .thumb-preview{object-position:50% 22%}
+.work-card .thumb.pv-on .thumb-preview{opacity:1}
+.work-card .thumb.pv-on .thumb-play{transform:translate(-50%,-50%) scale(.58);opacity:.88}
+.work-card:hover .thumb.pv-on .thumb-play{transform:translate(-50%,-50%) scale(.66)}
+.pv-badge{position:absolute;left:10px;top:10px;z-index:3;background:rgba(0,0,0,.68);border:1px solid rgba(198,255,58,.55);color:var(--lime);border-radius:99px;font-family:'JetBrains Mono',monospace;font-weight:700;padding:3px 10px;font-size:.62rem;letter-spacing:.09em;text-transform:uppercase;opacity:0;transition:opacity .3s;pointer-events:none}
+.work-card .thumb.pv-on .pv-badge{opacity:1}
+/* showreel while it is in silent-preview mode: lighter veil, smaller button */
+.play-overlay.previewing{background:rgba(5,5,12,.10)}
+.play-overlay.previewing .play-btn{width:62px;height:62px}
+.play-overlay.previewing .play-btn svg{width:22px;height:22px}
+.reel-sound-hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(0,0,0,.68);border:1px solid rgba(198,255,58,.55);color:var(--lime);border-radius:99px;font-family:'JetBrains Mono',monospace;font-weight:700;padding:4px 13px;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;pointer-events:none}
 #workLightbox,#thumbLightbox{position:fixed;inset:0;z-index:450;display:grid;place-items:center;padding:18px}
 #workLightbox[hidden],#thumbLightbox[hidden]{display:none}
 .lb-backdrop{position:absolute;inset:0;background:rgba(3,3,9,.84);-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%)}
@@ -641,7 +663,7 @@ section[id]{scroll-margin-top:92px}
   .orb.o1{width:280px;height:280px}.orb.o2{width:300px;height:300px}.orb.o3{width:240px;height:240px}
   .glass-chip{filter:none}
   .nav,.card,.stat,.chips span,.cf-slide,.price-card,.philo,form,.c-link,.tool,.reel-frame,.desk,.rolebox,.mini3d,.tl-item{-webkit-backdrop-filter:blur(8px) saturate(140%);backdrop-filter:blur(8px) saturate(140%)}
-  #charCompanion{width:118px;height:150px}
+  #charCompanion{width:134px;height:170px}
   .hero{padding-top:148px}
 }
 @media(max-width:599px){
@@ -654,7 +676,7 @@ section[id]{scroll-margin-top:92px}
   /* Belt and braces: on a phone a service title/description must paint
      in normal flow no matter what animation state the card is in. */
   #serviceGrid .card h3,#serviceGrid .card p{opacity:1!important;visibility:visible!important;transform:none!important}
-  #charCompanion{width:96px;height:122px}
+  #charCompanion{width:116px;height:148px}
   .hero{padding-top:148px}
   section[id]{scroll-margin-top:132px}
 }
@@ -679,10 +701,21 @@ section[id]{scroll-margin-top:92px}
 <canvas id="starCanvas" aria-hidden="true"></canvas>
 <div class="bgfx" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
 <div id="charCompanion" aria-hidden="true">
-  <div class="char-fallback" id="charFallback">
-    <svg viewBox="0 0 120 140" width="100%" height="100%" role="img" aria-label="Editor character sticker"><circle cx="60" cy="42" r="26" fill="#ffcf9e"/><path d="M34 40a26 26 0 0 1 52 0l0-8a26 20 0 0 0-52 0z" fill="#8b5cf6"/><rect x="28" y="34" width="10" height="20" rx="5" fill="#3ae0ff"/><rect x="82" y="34" width="10" height="20" rx="5" fill="#3ae0ff"/><circle cx="51" cy="42" r="3.4" fill="#111"/><circle cx="69" cy="42" r="3.4" fill="#111"/><path d="M50 54q10 8 20 0" stroke="#111" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="38" y="72" width="44" height="38" rx="10" fill="#c6ff3a"/><polygon points="56,82 56,100 72,91" fill="#111"/><rect x="24" y="76" width="10" height="26" rx="5" fill="#ffcf9e"/><rect x="86" y="66" width="10" height="26" rx="5" fill="#ffcf9e"/></svg>
-  </div>
   <canvas id="glChar"></canvas>
+  <div id="charHolo" aria-hidden="true">
+    <svg viewBox="0 0 120 150" fill="none" stroke="#3ae0ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="60" y1="8" x2="60" y2="19"/><circle cx="60" cy="6" r="3.5" fill="#c6ff3a" stroke="none"/>
+      <rect x="34" y="19" width="52" height="40" rx="12"/>
+      <circle cx="50" cy="39" r="4" fill="#c6ff3a" stroke="none"/><circle cx="70" cy="39" r="4" fill="#c6ff3a" stroke="none"/>
+      <line x1="48" y1="50" x2="72" y2="50"/>
+      <rect x="40" y="65" width="40" height="34" rx="9"/>
+      <line x1="40" y1="71" x2="27" y2="93"/><line x1="80" y1="71" x2="93" y2="93"/>
+      <line x1="50" y1="99" x2="48" y2="122"/><line x1="70" y1="99" x2="72" y2="122"/>
+      <line x1="40" y1="127" x2="56" y2="127"/><line x1="64" y1="127" x2="80" y2="127"/>
+    </svg>
+    <div class="holo-bar"><i id="charProgFill"></i></div>
+    <span id="charLoadTxt">SUMMONING ROBOT &middot; 0%</span>
+  </div>
   <div id="charBubble" role="status"></div>
   <span id="charZzz" aria-hidden="true">Z z</span>
   <span class="char-tag" id="charLabel">EDIT BUDDY &middot; SAYS HELLO</span>
@@ -693,7 +726,7 @@ section[id]{scroll-margin-top:92px}
     <div class="nav">
       <a class="logo" href="#top">YASH<em> PORTFOLIO</em><span class="dot3d"></span></a>
       <nav aria-label="Main">
-        <a href="#about">About</a><a href="#services">What I Do</a><a href="#work">Work</a><a href="#thumbnails">Thumbnails</a><a href="#career">Career</a><a href="#stack">Tech Stack</a><a href="#contact" class="nav-contact">Contact</a>
+        <a href="#about">About</a><a href="#work">Work</a><a href="#thumbnails">Thumbnails</a><a href="#services">What I Do</a><a href="#career">Career</a><a href="#stack">Tech Stack</a><a href="#contact" class="nav-contact">Contact</a>
       </nav>
       <a class="btn hire" href="#contact">Hire Me</a>
     </div>
@@ -729,7 +762,7 @@ section[id]{scroll-margin-top:92px}
 
       <div class="stage" id="stage">
         <div class="css-fallback" aria-hidden="true"><div class="disc"></div></div>
-        <canvas id="gl" aria-label="Interactive 3D scene of a video editor world — glowing play button, gyroscope rings, floating editing-software logo cubes for Premiere Pro, After Effects, CapCut, Alight Motion, Canva and n8n, film frames and timeline orbiting in space. Tap the stage for a HYPER burst."></canvas>
+        <canvas id="gl" aria-label="Interactive 3D scene of a video editor world — glowing play button, floating editing-software logo cubes for Premiere Pro, After Effects, CapCut, Alight Motion, Canva and n8n, film frames and timeline orbiting in space. Tap the stage for a HYPER burst."></canvas>
         <div class="glass-ring" aria-hidden="true"></div><div class="glass-blob gb1" aria-hidden="true"></div><div class="glass-blob gb2" aria-hidden="true"></div><span class="glass-chip" aria-hidden="true">LIQUID GLASS · LIVE 3D</span>
         <span class="hud tl"><span class="rec"></span>REC · 3D_SCENE_01</span>
         <span class="hud tr">LIVE RENDER</span>
@@ -773,7 +806,180 @@ section[id]{scroll-margin-top:92px}
         <div class="strength"><span class="sic" style="--i:3"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/><path d="M8.5 11h7M8.5 14h4"/></svg></span><div><b>Communication &amp; Teamwork</b><span>Clear updates, honest timelines, revisions without drama.</span></div></div>
       </div></div>
     </div>
-    <div class="mini3d about-3d reveal"><canvas id="glReel" aria-label="Live 3D film reel rotating"></canvas><span class="hud tl">FILM_REEL_3D</span><span class="hud tr">LIVE RENDER</span></div>
+    <div class="mini3d about-3d reveal"><canvas id="glReel" aria-label="Live 3D glass editing deck — glass play disc, orbiting editing-tool badges and an animated editing timeline"></canvas><span class="hud tl">GLASS_EDIT_3D</span><span class="hud tr">LIVE RENDER</span></div>
+  </div>
+</section>
+
+<!-- ================= WORK ================= -->
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">02 — Work</span>
+      <h2>Selected <span class="grad">Work</span></h2>
+      <p>Twenty-four real edits — every tile below plays a silent looping preview. Tap any tile to watch it from the start, with sound.</p>
+    </div>
+
+    <div id="reel" class="reel-frame reveal">
+      <div class="player">
+        <video id="reelVideo" src="assets/preview-showreel.mp4" data-full-src="assets/showreel.mp4" poster="assets/poster.jpg" preload="none" playsinline muted loop></video>
+        <span class="dur">0:11</span>
+        <button class="play-overlay" id="playOverlay" aria-label="Play showreel video">
+          <span class="play-btn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <div class="reel-meta">
+        <h3>Insurance Journey — Motion Graphics Explainer</h3>
+        <span class="pilltag lime">Real Project</span><span class="pilltag">Motion Graphics</span><span class="pilltag">AI Voice Bot Promo</span><span class="pilltag">1280 × 720</span>
+      </div>
+    </div>
+
+    <div class="filterbar reveal" role="group" aria-label="Filter work" style="margin-top:30px">
+      <button class="fbtn on" data-filter="all">All</button>
+      <button class="fbtn" data-filter="motion">Motion Graphics</button>
+      <button class="fbtn" data-filter="reels">Reels &amp; Shorts</button>
+      <button class="fbtn" data-filter="youtube">YouTube</button>
+    </div>
+    <div class="work-3d-wrap"><canvas id="glWork" aria-hidden="true"></canvas>
+    <div class="grid" id="workGrid">
+      <button class="card work-card video-tile reveal" data-cat="youtube" id="workOnAirTile" data-video-src="assets/work-onair-podcast.mp4" data-preview-src="assets/preview-work-onair-podcast.mp4" data-video-poster="assets/work-onair-poster.jpg" data-video-title="On Air — Podcast Interview Edit" data-video-orient="landscape" data-video-caption="Podcast interview edit — 'On Air' show with guest Alakananda Agarwal" data-video-meta="1:21 · YouTube · Sound on" aria-label="Play On Air podcast interview edit, 1 minute 21 seconds" aria-haspopup="dialog">
+        <span class="thumb"><img src="assets/work-onair-poster.jpg" alt="Guest Alakananda Agarwal introduced in a purple split name-card, content creator and friend, On Air podcast edit" loading="lazy" decoding="async"><span class="thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="dur">1:21</span></span>
+        <span class="body"><span class="pilltag lime">YouTube · Podcast Edit</span><h3>On Air — Podcast Interview Edit</h3><p>Long-form podcast interview edit — two hosts in conversation with content creator Alakananda Agarwal, with sticker cutout animations, kinetic captions, B-roll overlays and a neon “On Air” end card. Tap to play ▶</p></span>
+      </button>
+      <button class="card work-card video-tile reveal" data-cat="youtube" id="workDistributionTile" data-video-src="assets/work-hyper-distribution.mp4" data-preview-src="assets/preview-work-hyper-distribution.mp4" data-video-poster="assets/work-distribution-poster.jpg" data-video-title="Content Distribution — HYPER Explainer Edit" data-video-orient="landscape" data-video-caption="HYPER explainer edit — content distribution strategy" data-video-meta="0:49 · YouTube · Sound on" aria-label="Play Content Distribution HYPER explainer edit, 49 seconds" aria-haspopup="dialog">
+        <span class="thumb"><img src="assets/work-distribution-poster.jpg" alt="Speaker in front of big green DISTRIBUTION strategy kinetic typography, HYPER edit" loading="lazy" decoding="async"><span class="thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="dur">0:49</span></span>
+        <span class="body"><span class="pilltag lime">YouTube · HYPER Edit</span><h3>Content Distribution — HYPER Explainer Edit</h3><p>Landscape explainer on content distribution strategy, with kinetic typography, motion graphics, diagrams and captions. Tap to play ▶</p></span>
+      </button>
+      <button class="card work-card video-tile reveal" data-cat="motion" id="workReelTile" data-preview-src="assets/preview-showreel.mp4" aria-label="Play the Insurance Journey showreel">
+        <span class="thumb"><img src="assets/poster.jpg" alt="Frame from the Insurance Journey motion graphics explainer video" loading="lazy" decoding="async"><span class="thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="dur">0:11</span></span>
+        <span class="body"><span class="pilltag lime">Motion Graphics · Real</span><h3>Insurance Journey — Explainer</h3><p>11-second golden-dark explainer with animated journey graphics. Tap to play the showreel above ▶</p></span>
+      </button>
+      <button class="card work-card video-tile portrait reveal" data-cat="reels" id="workZolieTile" data-video-src="assets/work-zolie-skin.mp4" data-preview-src="assets/preview-work-zolie-skin.mp4" data-video-poster="assets/work-zolie-poster.jpg" data-video-title="Zolie Skin Clinic — Laser Promo Edit" data-video-orient="portrait" data-video-caption="Promotional ad edit — laser hair reduction promo for Zolie Skin Clinic" data-video-meta="0:30 · Reels &amp; Shorts · Sound on" aria-label="Play Zolie Skin Clinic laser promo edit, 30 seconds" aria-haspopup="dialog">
+        <span class="thumb"><img src="assets/work-zolie-poster.jpg" alt="Clinic reception desk under a gold ZOLIE SKIN CLINIC wall logo, laser promo edit" loading="lazy" decoding="async"><span class="thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="dur">0:30</span></span>
+        <span class="body"><span class="pilltag lime">Reels &amp; Shorts · Promo Edit</span><h3>Zolie Skin Clinic — Laser Promo Edit</h3><p>Promotional ad edit for Zolie Skin Clinic — waxing and shaving pain-point opening, kinetic text overlays, ₹99 session offer cards and clinic reception footage, ending on the logo end card. Tap to play ▶</p></span>
+      </button>
+      <button class="card work-card video-tile portrait reveal" data-cat="reels" id="workRealEstateTile" data-video-src="assets/work-realestate-promo.mp4" data-preview-src="assets/preview-work-realestate-promo.mp4" data-video-poster="assets/work-realestate-poster.jpg" data-video-title="Real Estate — Agent Promo Edit" data-video-orient="portrait" data-video-caption="Promotional reel edit — real-estate agent promo with kinetic word animations and AR-style overlays" data-video-meta="0:15 · Reels &amp; Shorts · Sound on" aria-label="Play Real Estate agent promo edit, 15 seconds" aria-haspopup="dialog">
+        <span class="thumb"><img src="assets/work-realestate-poster.jpg" alt="Presenter in a modern kitchen with a 3D house model on the counter and Video, 3D Tours and Photo overlay labels, real-estate promo edit" loading="lazy" decoding="async"><span class="thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="dur">0:15</span></span>
+        <span class="body"><span class="pilltag lime">Reels &amp; Shorts · Promo Edit</span><h3>Real Estate — Agent Promo Edit</h3><p>Promotional agent reel — presenter in a modern kitchen with bold kinetic word animations, AR-style Photo / Video / 3D Tours labels, a 3D house model and a floor-plan graphic on the counter. Tap to play ▶</p></span>
+      </button>
+      <button class="card work-card video-tile portrait reveal" data-cat="reels" id="workSalaryTile" data-video-src="assets/work-salary-worth.mp4" data-preview-src="assets/preview-work-salary-worth.mp4" data-video-poster="assets/work-salary-poster.jpg" data-video-title="Your Salary Is Not Your Worth — Business Explainer Edit" data-video-orient="portrait" data-video-caption="Business explainer edit — 'Your salary is not what you're worth': night-rooftop presenter with kinetic typography, Feel Tired / Capped / Stuck pills, Skill vs Drive cards, office cutaways, the story of Alex closing a $6,000 client, and a LINK end card, with MADE BY HYPER branding" data-video-meta="0:55 · Reels &amp; Shorts · Sound on" aria-label="Play Your Salary Is Not Your Worth business explainer edit, 55 seconds" aria-haspopup="dialog">
+        <span class="thumb"><img src="assets/work-salary-poster.jpg" alt="Presenter on a night rooftop gesturing toward the camera under YOUR SALARY IS NOT typography with a MADE BY HYPER mark, business explainer edit" loading="lazy" decoding="async"><span class="thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="dur">0:55</span></span>
+        <span class="body"><span class="pilltag lime">Reels &amp; Shorts · Explainer Edit</span><h3>Your Salary Is Not Your Worth — Business Explainer Edit</h3><p>Business coaching reel — “Your salary is not what you're worth” — a night-rooftop presenter with heavy kinetic typography, Feel Tired / Capped / Stuck pills, Skill vs Drive cards, office cutaways, the story of Alex closing a $6,000 client, and a LINK end card. Tap to play ▶</p></span>
+      </button>
+      <button class="card work-card video-tile portrait reveal" data-cat="reels" id="workSecularInspectorTile" data-video-src="assets/work-secular-inspector.mp4" data-preview-src="assets/preview-work-secular-inspector.mp4" data-video-poster="assets/work-secular-inspector-poster.jpg" data-video-title="Secular Inspector — Political Commentary Edit" data-video-orient="portrait" data-video-caption="Political commentary edit — presenter in a POLICE cap at a studio mic introducing himself as the Secular Inspector, with subject info cards, bold typography cards, a Mahabharat chariot illustration, animated India/Bangladesh maps, protest photo collages, a tweet screenshot card, party-logo graphics, split-screen presenter/layout combos and a HYPER outro" data-video-meta="1:02 · Reels &amp; Shorts · Sound on" aria-label="Play Secular Inspector political commentary edit, 1 minute 2 seconds" aria-haspopup="dialog">
+        <span class="thumb"><img src="assets/work-secular-inspector-poster.jpg" alt="Presenter in a POLICE cap speaking into a studio microphone with a SECULAR INSPECTOR subtitle, political commentary edit" loading="lazy" decoding="async"><span class="thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="dur">1:02</span></span>
+        <span class="body"><span class="pilltag lime">Reels &amp; Shorts · Explainer Edit</span><h3>Secular Inspector — Political Commentary Edit</h3><p>Commentary explainer edit — a presenter in a POLICE cap at a studio mic, introducing himself as the Secular Inspector, with dense motion graphics: subject info cards, bold typography cards, a Mahabharat chariot illustration, animated India/Bangladesh maps, protest photo collages, a tweet screenshot card, party-logo graphics and split-screen layouts, ending on a HYPER outro. Tap to play ▶</p></span>
+      </button>
+      <button class="card work-card video-tile portrait reveal" data-cat="reels" id="workTradingTile" data-video-src="assets/work-trading-explainer.mp4" data-preview-src="assets/preview-work-trading-explainer.mp4" data-video-poster="assets/work-trading-poster.jpg" data-video-title="Intra Day vs Swing — Trading Explainer Edit" data-video-orient="portrait" data-video-caption="Finance explainer edit — intra day vs swing trading, with bold animated keyword overlays" data-video-meta="1:02 · Reels &amp; Shorts · Sound on" aria-label="Play Intra Day vs Swing trading explainer edit, 1 minute 2 seconds" aria-haspopup="dialog">
+        <span class="thumb"><img src="assets/work-trading-poster.jpg" alt="Presenter with glasses gesturing in front of a multi-monitor stock-chart wall, trading explainer edit" loading="lazy" decoding="async"><span class="thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="dur">1:02</span></span>
+        <span class="body"><span class="pilltag lime">Reels &amp; Shorts · Explainer Edit</span><h3>Intra Day vs Swing — Trading Explainer Edit</h3><p>Finance education reel — a presenter explaining intra day vs swing trading, with bold animated keyword overlays, calendar graphics, phone chart cutaways and a comment end card. Tap to play ▶</p></span>
+      </button>
+      <button class="card work-card video-tile portrait reveal" data-cat="reels" id="workTradingInvestmentTile" data-video-src="assets/work-trading-investment.mp4" data-preview-src="assets/preview-work-trading-investment.mp4" data-video-poster="assets/work-trading-investment-poster.jpg" data-video-title="Trading vs Investment — Finance Explainer Edit" data-video-orient="portrait" data-video-caption="Finance explainer edit — trading vs investment, with animated ₹500 note graphics, falling-arrow charts, a discipline / strategy / risk list, piggy-bank growth graphics and a wealth-tree graphic" data-video-meta="1:10 · Reels &amp; Shorts · Sound on" aria-label="Play Trading vs Investment finance explainer edit, 1 minute 10 seconds" aria-haspopup="dialog">
+        <span class="thumb"><img src="assets/work-trading-investment-poster.jpg" alt="Presenter with glasses with a fan of ₹500 notes spread behind his head, trading vs investment finance explainer edit" loading="lazy" decoding="async"><span class="thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="dur">1:10</span></span>
+        <span class="body"><span class="pilltag lime">Reels &amp; Shorts · Explainer Edit</span><h3>Trading vs Investment — Finance Explainer Edit</h3><p>Finance education reel — the same presenter asking trading vs investment: which makes more money? With glass Trading / Investment labels, a fan of ₹500 notes, red falling-arrow charts, a Discipline / Strategy / Risk Management list, piggy-bank growth graphics, compounding phone cutaways and a wealth-tree graphic. Tap to play ▶</p></span>
+      </button>
+      <button class="card work-card video-tile portrait reveal" data-cat="reels" id="workTradingMistakesTile" data-video-src="assets/work-trading-mistakes.mp4" data-preview-src="assets/preview-work-trading-mistakes.mp4" data-video-poster="assets/work-trading-mistakes-poster.jpg" data-video-title="3 Trading Mistakes — Finance Explainer Edit" data-video-orient="portrait" data-video-caption="Finance explainer edit — 3 trading mistakes: revenge trading, shifting your stop-loss, and trading without a setup, with animated strategy, LOSS/PROFIT, numbered-diamond and piggy-bank graphics" data-video-meta="1:09 · Reels &amp; Shorts · Sound on" aria-label="Play 3 Trading Mistakes finance explainer edit, 1 minute 9 seconds" aria-haspopup="dialog">
+        <span class="thumb"><img src="assets/work-trading-mistakes-poster.jpg" alt="Presenter with glasses in front of a big pink piggy-bank with green rising arrows and +63% graphics, 3 trading mistakes finance explainer edit" loading="lazy" decoding="async"><span class="thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="dur">1:09</span></span>
+        <span class="body"><span class="pilltag lime">Reels &amp; Shorts · Explainer Edit</span><h3>3 Trading Mistakes — Finance Explainer Edit</h3><p>Finance education reel — the same presenter on the 3 trading mistakes that cost traders: revenge trading, shifting your stop-loss, and trading without a setup. With a chess-piece Strategy graphic, LOSS/PROFIT toggle pills, purple numbered diamonds 1-2-3, a stressed-trader cutaway, a Mr Bean waiting meme, piggy-bank growth graphics with rising % counters, phone portfolio cutaways and a SUBSCRIBE end card. Tap to play ▶</p></span>
+      </button>
+      <button class="card work-card video-tile portrait reveal" data-cat="motion" id="workBooksTile" data-video-src="assets/work-books-explainer.mp4" data-preview-src="assets/preview-work-books-explainer.mp4" data-video-poster="assets/work-books-poster.jpg" data-video-title="Why Read Books — Kinetic Explainer Edit" data-video-orient="portrait" data-video-caption="Kinetic explainer edit — why should we read books?" data-video-meta="0:23 · Motion Graphics · Sound on" aria-label="Play Why Read Books kinetic explainer edit, 23 seconds" aria-haspopup="dialog">
+        <span class="thumb"><img src="assets/work-books-poster.jpg" alt="Girl and her dog sailing a red paper boat through a photo-filled room under it's kind of emotions kinetic typography, books explainer edit" loading="lazy" decoding="async"><span class="thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="dur">0:23</span></span>
+        <span class="body"><span class="pilltag lime">Motion Graphics · Explainer</span><h3>Why Read Books — Kinetic Explainer Edit</h3><p>Kinetic-typography explainer — “Why should we read books?” — paper-craft illustrations, an open book, a crumpled-paper brain, an hours counter, and a girl with her dog sailing a red paper boat, ending on a purple HYPER card. Tap to play ▶</p></span>
+      </button>
+      <button class="card work-card video-tile portrait reveal" data-cat="motion" id="workMotionTile" data-video-src="assets/work-motion-design.mp4" data-preview-src="assets/preview-work-motion-design.mp4" data-video-poster="assets/work-motion-poster.jpg" data-video-title="Motion Design — Kinetic Type Edit" data-video-orient="portrait" data-video-caption="Motion-design showcase — kinetic typography rising out of an editing timeline" data-video-meta="0:15 · Motion Graphics · Sound on" aria-label="Play Motion Design kinetic type edit, 15 seconds" aria-haspopup="dialog">
+        <span class="thumb"><img src="assets/work-motion-poster.jpg" alt="Its motion Design kinetic typography with a big eye graphic and green leaves rising out of an editing timeline" loading="lazy" decoding="async"><span class="thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="dur">0:15</span></span>
+        <span class="body"><span class="pilltag lime">Motion Graphics · Showcase</span><h3>Motion Design — Kinetic Type Edit</h3><p>Motion-design explainer reel — “Ever Wonder?… It’s not magic, it’s Motion Design” — kinetic typography, visual metaphors and emotion faces, ending on a purple HYPER card. Tap to play ▶</p></span>
+      </button>
+      <button class="card work-card video-tile portrait reveal" data-cat="motion" id="workConsistencyTile" data-video-src="assets/work-consistency-breakdown.mp4" data-preview-src="assets/preview-work-consistency-breakdown.mp4" data-video-poster="assets/work-consistency-poster.jpg" data-video-title="Consistency — Editing Breakdown Edit" data-video-orient="portrait" data-video-caption="Split-screen editing breakdown — the finished motivational motion-design piece plays on top while its Alight Motion timeline with layered groups plays in sync below" data-video-meta="0:16 · Motion Graphics · Sound on" aria-label="Play Consistency editing breakdown edit, 16 seconds" aria-haspopup="dialog">
+        <span class="thumb"><img src="assets/work-consistency-poster.jpg" alt="Crowned gold skull under Consistency isn't EXISTING typography above an Alight Motion timeline with coloured layer bars, editing breakdown edit" loading="lazy" decoding="async"><span class="thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="dur">0:16</span></span>
+        <span class="body"><span class="pilltag lime">Motion Graphics · Editing Breakdown</span><h3>Consistency — Editing Breakdown Edit</h3><p>Split-screen editing breakdown — the finished “Consistency isn't existing, it's exhausting…” motion-design piece plays on top while its Alight Motion timeline, with Group and text layers in coloured bars, plays in sync below. Tap to play ▶</p></span>
+      </button>
+      <button class="card work-card video-tile portrait reveal" data-cat="motion" id="workWonderTile" data-video-src="assets/work-wonder-lyric.mp4" data-preview-src="assets/preview-work-wonder-lyric.mp4" data-video-poster="assets/work-wonder-poster.jpg" data-video-title="I Wonder — Lyric Typography Edit" data-video-orient="portrait" data-video-caption="Kinetic-typography lyric video — 'I Wonder' with blue chat-bubble lyrics, black-and-white portraits, Instagram-post mockups and a HYPER end card" data-video-meta="0:35 · Motion Graphics · Sound on" aria-label="Play I Wonder lyric typography edit, 35 seconds" aria-haspopup="dialog">
+        <span class="thumb"><img src="assets/work-wonder-poster.jpg" alt="Stacked blue chat bubbles reading When I will find the one with a gold heart outline, I Wonder lyric typography edit" loading="lazy" decoding="async"><span class="thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="dur">0:35</span></span>
+        <span class="body"><span class="pilltag lime">Motion Graphics · Lyric Video</span><h3>I Wonder — Lyric Typography Edit</h3><p>Kinetic-typography lyric video — “I Wonder” — blue chat-bubble lyrics stacking over a gold heart outline, black-and-white portraits, Instagram-post mockups and a HYPER end card. Tap to play ▶</p></span>
+      </button>
+      <button class="card work-card video-tile portrait reveal" data-cat="reels" id="workGeminiTile" data-video-src="assets/work-gemini-reel.mp4" data-preview-src="assets/preview-work-gemini-reel.mp4" data-video-poster="assets/work-gemini-poster.jpg" data-video-title="Gemini Omni — AI Video Editing Reel" data-video-orient="portrait" data-video-caption="Sample edit — vertical reel" data-video-meta="0:15 · Reels &amp; Shorts · Sound on" aria-label="Play Gemini Omni AI video editing reel, 15 seconds" aria-haspopup="dialog">
+        <span class="thumb"><img src="assets/work-gemini-poster.jpg" alt="Speaker presenting Google Gemini Omni in a vertical reel with bold animated captions" loading="lazy" decoding="async"><span class="thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="dur">0:15</span></span>
+        <span class="body"><span class="pilltag lime">Reels &amp; Shorts · Sample Edit</span><h3>Gemini Omni — AI Video Editing Reel</h3><p>Vertical talking-head reel on Google Gemini Omni, with bold animated captions, motion graphics and split-screen before/after shots. Tap to play ▶</p></span>
+      </button>
+      <button class="card work-card video-tile portrait reveal" data-cat="reels" id="workMustangTile" data-video-src="assets/work-mustang-hyper.mp4" data-preview-src="assets/preview-work-mustang-hyper.mp4" data-video-poster="assets/work-mustang-poster.jpg" data-video-title="Mustang — HYPER VFX Car Edit" data-video-orient="portrait" data-video-caption="HYPER montage — cinematic VFX car edit" data-video-meta="0:18 · Reels &amp; Shorts · Sound on" aria-label="Play Mustang HYPER VFX car edit, 18 seconds" aria-haspopup="dialog">
+        <span class="thumb"><img src="assets/work-mustang-poster.jpg" alt="Blue Ford Mustang in side profile under a large HYPER title, cinematic VFX car edit" loading="lazy" decoding="async"><span class="thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="dur">0:18</span></span>
+        <span class="body"><span class="pilltag lime">Reels &amp; Shorts · HYPER Edit</span><h3>Mustang — HYPER VFX Car Edit</h3><p>Cinematic VFX car montage — blue Mustang with HYPER title treatments, colour-shift and glitch transitions, and an exploding-parts assembly sequence. Tap to play ▶</p></span>
+      </button>
+      <button class="card work-card video-tile portrait reveal" data-cat="reels" id="workGtrTile" data-video-src="assets/work-gtr-hyper.mp4" data-preview-src="assets/preview-work-gtr-hyper.mp4" data-video-poster="assets/work-gtr-poster.jpg" data-video-title="GT-R — HYPER Night Edit" data-video-orient="portrait" data-video-caption="HYPER montage — cinematic night car edit" data-video-meta="0:15 · Reels &amp; Shorts · Sound on" aria-label="Play GT-R HYPER night edit, 15 seconds" aria-haspopup="dialog">
+        <span class="thumb"><img src="assets/work-gtr-poster.jpg" alt="Blue Nissan GT-R front view at night with red and white HYPER EDITZ title, cinematic car edit" loading="lazy" decoding="async"><span class="thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="dur">0:15</span></span>
+        <span class="body"><span class="pilltag lime">Reels &amp; Shorts · HYPER Edit</span><h3>GT-R — HYPER Night Edit</h3><p>Cinematic night car montage — blue Nissan GT-R in a parking structure, HYPER EDITZ title animation and slick match cuts through headlight, taillight and wheel close-ups. Tap to play ▶</p></span>
+      </button>
+      <button class="card work-card video-tile portrait reveal" data-cat="reels" id="workHuracanTile" data-video-src="assets/work-huracan-hyper.mp4" data-preview-src="assets/preview-work-huracan-hyper.mp4" data-video-poster="assets/work-huracan-poster.jpg" data-video-title="Huracán — HYPER Glow Edit" data-video-orient="portrait" data-video-caption="HYPER montage — glowing night car edit" data-video-meta="0:14 · Reels &amp; Shorts · Sound on" aria-label="Play Huracán HYPER glow edit, 14 seconds" aria-haspopup="dialog">
+        <span class="thumb"><img src="assets/work-huracan-poster.jpg" alt="Lime-green Lamborghini Huracán at night with a glowing green aura and polaroid photo frames around it, HYPER edit" loading="lazy" decoding="async"><span class="thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="dur">0:14</span></span>
+        <span class="body"><span class="pilltag lime">Reels &amp; Shorts · HYPER Edit</span><h3>Huracán — HYPER Glow Edit</h3><p>Glowing night car montage — lime-green Lamborghini Huracán with a neon aura and polaroid frame overlays, rear shots at a petrol station and a glowing HYPER end card. Tap to play ▶</p></span>
+      </button>
+      <button class="card work-card video-tile portrait reveal" data-cat="reels" id="workTysonTile" data-video-src="assets/work-tyson-hyper.mp4" data-preview-src="assets/preview-work-tyson-hyper.mp4" data-video-poster="assets/work-tyson-poster.jpg" data-video-title="Mike Tyson — HYPER Fan Edit" data-video-orient="portrait" data-video-caption="HYPER fan edit — documentary-style edit cut from archival Tyson footage (fan edit, no official association)" data-video-meta="0:25 · Reels &amp; Shorts · Sound on" aria-label="Play Mike Tyson HYPER fan edit, 25 seconds" aria-haspopup="dialog">
+        <span class="thumb"><img src="assets/work-tyson-poster.jpg" alt="Mike Tyson wearing championship belts under A WORLD CHAMPION typography, rising out of an editing timeline, HYPER fan edit" loading="lazy" decoding="async"><span class="thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="dur">0:25</span></span>
+        <span class="body"><span class="pilltag lime">Reels &amp; Shorts · Fan Edit</span><h3>Mike Tyson — HYPER Fan Edit</h3><p>Documentary-style fan edit — “This is Mike Tyson, a world champion” — bold serif typography rising out of an editing timeline, archival fight footage and interview clips, ending on a purple HYPER card. Fan edit, no official association. Tap to play ▶</p></span>
+      </button>
+      <button class="card work-card video-tile portrait reveal" data-cat="reels" id="workVerstappenTile" data-video-src="assets/work-verstappen-hyper.mp4" data-preview-src="assets/preview-work-verstappen-hyper.mp4" data-video-poster="assets/work-verstappen-poster.jpg" data-video-title="Max Verstappen — HYPER Fan Edit" data-video-orient="portrait" data-video-caption="HYPER fan edit — F1 montage cut from broadcast race footage (fan edit, no official association)" data-video-meta="0:21 · Reels &amp; Shorts · Sound on" aria-label="Play Max Verstappen HYPER fan edit, 21 seconds" aria-haspopup="dialog">
+        <span class="thumb"><img src="assets/work-verstappen-poster.jpg" alt="Max Verstappen celebrating in his Red Bull race suit under a MAX Verstappen title card, Made by HYPER, black-and-white F1 fan edit" loading="lazy" decoding="async"><span class="thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="dur">0:21</span></span>
+        <span class="body"><span class="pilltag lime">Reels &amp; Shorts · Fan Edit</span><h3>Max Verstappen — HYPER Fan Edit</h3><p>F1 fan edit — black-and-white “MAX Verstappen / Made by HYPER” title card opening into a Red Bull Racing on-track montage with HYPER EDITZ branding. Fan edit, no official association. Tap to play ▶</p></span>
+      </button>
+      <button class="card work-card video-tile portrait reveal" data-cat="reels" id="workBillieTile" data-video-src="assets/work-billie-hyper.mp4" data-preview-src="assets/preview-work-billie-hyper.mp4" data-video-poster="assets/work-billie-poster.jpg" data-video-title="Billie Eilish — HYPER Fan Edit" data-video-orient="portrait" data-video-caption="HYPER fan edit — moody music edit cut from the 'Happier Than Ever' music-video footage, with single lyric words flashing on screen and a glowing HYPER lightning end card (fan edit, no official association)" data-video-meta="0:19 · Reels &amp; Shorts · Sound on" aria-label="Play Billie Eilish HYPER fan edit, 19 seconds" aria-haspopup="dialog">
+        <span class="thumb"><img src="assets/work-billie-poster.jpg" alt="Billie Eilish close-up with wet hair strands across her face in deep-blue light, under a NO lyric word and a MADE BY HYPER credit, HYPER fan edit" loading="lazy" decoding="async"><span class="thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="dur">0:19</span></span>
+        <span class="body"><span class="pilltag lime">Reels &amp; Shorts · Fan Edit</span><h3>Billie Eilish — HYPER Fan Edit</h3><p>Moody music fan edit — “Happier Than Ever” footage in deep-blue and black-and-white grading, single lyric words flashing on screen — NO, DON'T, LIE — wet-hair rain imagery and a glowing HYPER lightning end card. Fan edit, no official association. Tap to play ▶</p></span>
+      </button>
+      <button class="card work-card video-tile portrait reveal" data-cat="reels" id="workPeterGwenTile" data-video-src="assets/work-peter-gwen-hyper.mp4" data-preview-src="assets/preview-work-peter-gwen-hyper.mp4" data-video-poster="assets/work-peter-gwen-poster.jpg" data-video-title="Peter &amp; Gwen — HYPER Fan Edit" data-video-orient="portrait" data-video-caption="HYPER fan edit — romantic Peter Parker &amp; Gwen Stacy edit cut from The Amazing Spider-Man film footage, with glowing Hindi shayari-style typography, floating pink neon hearts and sparkle particles, ending on a HYPER MADE THAT card (fan edit, no official association)" data-video-meta="0:22 · Reels &amp; Shorts · Sound on" aria-label="Play Peter and Gwen HYPER fan edit, 22 seconds" aria-haspopup="dialog">
+        <span class="thumb"><img src="assets/work-peter-gwen-poster.jpg" alt="Peter Parker and Gwen Stacy face to face in profile under glowing pink SAMBHAL typography, HYPER fan edit" loading="lazy" decoding="async"><span class="thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="dur">0:22</span></span>
+        <span class="body"><span class="pilltag lime">Reels &amp; Shorts · Fan Edit</span><h3>Peter &amp; Gwen — HYPER Fan Edit</h3><p>Romantic fan edit — Peter Parker &amp; Gwen Stacy from The Amazing Spider-Man films, glowing Hindi shayari-style typography timed to the song, floating pink neon hearts and sparkle particles, ending on a “HYPER MADE THAT” card. Fan edit, no official association. Tap to play ▶</p></span>
+      </button>
+      <button class="card work-card video-tile portrait reveal" data-cat="reels" id="workPennywiseTile" data-video-src="assets/work-pennywise-hyper.mp4" data-preview-src="assets/preview-work-pennywise-hyper.mp4" data-video-poster="assets/work-pennywise-poster.jpg" data-video-title="Pennywise — HYPER Fan Edit" data-video-orient="portrait" data-video-caption="HYPER fan edit — meme edit cut from IT footage (fan edit, no official association)" data-video-meta="0:17 · Reels &amp; Shorts · Sound on" aria-label="Play Pennywise HYPER fan edit, 17 seconds" aria-haspopup="dialog">
+        <span class="thumb"><img src="assets/work-pennywise-poster.jpg" alt="Pennywise clown close-up under an EVERYONE SCARED OF PANNEWYISE title bar, HYPER fan edit" loading="lazy" decoding="async"><span class="thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="dur">0:17</span></span>
+        <span class="body"><span class="pilltag lime">Reels &amp; Shorts · Fan Edit</span><h3>Pennywise — HYPER Fan Edit</h3><p>Meme fan edit — “Everyone scared of Pennywise… Meanwhile: Richie” — fast velocity cuts through IT footage, ending on a lightning HYPER end card. Fan edit, no official association. Tap to play ▶</p></span>
+      </button>
+      <button class="card work-card video-tile portrait reveal" data-cat="reels" id="workPennywiseSmileTile" data-video-src="assets/work-pennywise-smile.mp4" data-preview-src="assets/preview-work-pennywise-smile.mp4" data-video-poster="assets/work-pennywise-smile-poster.jpg" data-video-title="Pennywise Smile — HYPER Fan Edit" data-video-orient="portrait" data-video-caption="HYPER fan edit — late-night talk-show interview with Pennywise's actor doing the Pennywise smile, the clown face composited on his shirt, then a horror montage of IT footage ending on a glowing HYPER card (fan edit, no official association)" data-video-meta="0:36 · Reels &amp; Shorts · Sound on" aria-label="Play Pennywise Smile HYPER fan edit, 36 seconds" aria-haspopup="dialog">
+        <span class="thumb"><img src="assets/work-pennywise-smile-poster.jpg" alt="Actor smiling and pointing at the Pennywise clown face composited on his shirt during a talk-show interview, HYPER fan edit" loading="lazy" decoding="async"><span class="thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="dur">0:36</span></span>
+        <span class="body"><span class="pilltag lime">Reels &amp; Shorts · Fan Edit</span><h3>Pennywise Smile — HYPER Fan Edit</h3><p>Fan edit — “there's something about that smile…” — a late-night talk-show interview with Pennywise's actor doing the smile, the clown face composited on his shirt, then a glowing horror montage of IT clips and a HYPER end card. Fan edit, no official association. Tap to play ▶</p></span>
+      </button>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= THUMBNAILS ================= -->
+<section id="thumbnails">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Thumbnails</span>
+      <h2>Thumbnails</h2>
+      <p>Seven thumbnail designs — tap any thumbnail to view it full size. YouTube and Shorts thumbnails designed to get the click.</p>
+    </div>
+    <div class="grid" id="thumbGrid">
+      <button class="card thumb-card landscape reveal" id="thumbResidentEvil" data-thumb-src="assets/thumb-resident-evil.jpg" data-thumb-orientation="landscape" data-thumb-meta="YouTube Thumbnail · 1280 × 720" data-thumb-title="Resident Evil Requiem #2 — Gaming Thumbnail" data-thumb-caption="Gaming YouTube thumbnail — Resident Evil Requiem #2, red horror style with the creator and the game character." aria-label="View full size: Resident Evil Requiem number 2 gaming thumbnail" aria-haspopup="dialog">
+        <span class="thumb-img"><img src="assets/thumb-resident-evil.jpg" alt="Resident Evil Requiem number 2 gaming YouTube thumbnail — creator with headphones holding a pistol beside the blonde game character, red horror background" width="1280" height="720" loading="lazy" decoding="async"><span class="thumb-view" aria-hidden="true">⤢ View full size</span></span>
+        <span class="thumb-body"><span class="pilltag lime">YouTube Thumbnail</span><h3>Resident Evil Requiem #2 — Gaming Thumbnail</h3><p>Gaming thumbnail in a red horror style — Resident Evil Requiem #2.</p></span>
+      </button>
+      <button class="card thumb-card landscape reveal" id="thumbGtaMichael" data-thumb-src="assets/thumb-gta-michael.jpg" data-thumb-orientation="landscape" data-thumb-meta="YouTube Thumbnail · 1280 × 720" data-thumb-title="GTA V — Finally Michael Ko Bacha Leya" data-thumb-caption="GTA V YouTube thumbnail — Michael rescued, with gameplay stills and the creator holding a controller." aria-label="View full size: GTA V Finally Michael Ko Bacha Leya thumbnail" aria-haspopup="dialog">
+        <span class="thumb-img"><img src="assets/thumb-gta-michael.jpg" alt="GTA V YouTube thumbnail reading Finally Michael Ko Bacha Leya, with Michael gameplay stills and the creator holding a red controller" width="1280" height="720" loading="lazy" decoding="async"><span class="thumb-view" aria-hidden="true">⤢ View full size</span></span>
+        <span class="thumb-body"><span class="pilltag lime">YouTube Thumbnail</span><h3>GTA V — Finally Michael Ko Bacha Leya</h3><p>GTA V thumbnail — Michael rescued, with gameplay stills around the creator.</p></span>
+      </button>
+      <button class="card thumb-card landscape reveal" id="thumbGtaDafan" data-thumb-src="assets/thumb-gta-dafan.jpg" data-thumb-orientation="landscape" data-thumb-meta="YouTube Thumbnail · 1280 × 720" data-thumb-title="GTA V #4 — Kuch Sach Kabhi Dafan Nahi Hote" data-thumb-caption="GTA V number 4 YouTube thumbnail — snowy funeral scene with photo stills and the creator holding a controller." aria-label="View full size: GTA V number 4 Kuch Sach Kabhi Dafan Nahi Hote thumbnail" aria-haspopup="dialog">
+        <span class="thumb-img"><img src="assets/thumb-gta-dafan.jpg" alt="GTA V number 4 YouTube thumbnail reading Kuch Sach Kabhi Dafan Nahi Hote, snowy funeral scene with photo stills and the creator holding a red controller" width="1280" height="720" loading="lazy" decoding="async"><span class="thumb-view" aria-hidden="true">⤢ View full size</span></span>
+        <span class="thumb-body"><span class="pilltag lime">YouTube Thumbnail</span><h3>GTA V #4 — Kuch Sach Kabhi Dafan Nahi Hote</h3><p>GTA V #4 thumbnail — snowy funeral scene with photo stills.</p></span>
+      </button>
+      <button class="card thumb-card landscape reveal" id="thumbRoom206" data-thumb-src="assets/thumb-room206.jpg" data-thumb-orientation="landscape" data-thumb-meta="YouTube Thumbnail · 1280 × 720" data-thumb-title="Resident Evil Requiem — Room 206 Me Kya Hai?" data-thumb-caption="Gaming YouTube thumbnail — Resident Evil Requiem, Room 206 mystery with the zombie and the creator with a headset." aria-label="View full size: Resident Evil Requiem Room 206 Me Kya Hai thumbnail" aria-haspopup="dialog">
+        <span class="thumb-img"><img src="assets/thumb-room206.jpg" alt="Resident Evil Requiem YouTube thumbnail reading Room 206 Me Kya Hai, with a zombie, gameplay photo stills and the creator with a headset" width="1280" height="720" loading="lazy" decoding="async"><span class="thumb-view" aria-hidden="true">⤢ View full size</span></span>
+        <span class="thumb-body"><span class="pilltag lime">YouTube Thumbnail</span><h3>Resident Evil Requiem — Room 206 Me Kya Hai?</h3><p>Resident Evil Requiem thumbnail — the Room 206 mystery, zombie and creator.</p></span>
+      </button>
+      <button class="card thumb-card portrait reveal" id="thumbKidnap" data-thumb-src="assets/thumb-gta-kidnap.jpg" data-thumb-orientation="portrait" data-thumb-meta="YouTube Shorts Thumbnail · 720 × 1280" data-thumb-title="GTA V — Who Kidnapped Michael?" data-thumb-caption="GTA V Shorts thumbnail — Who kidnapped Michael, with Michael hanging upside down and the mystery man." aria-label="View full size: GTA V Who Kidnapped Michael Shorts thumbnail" aria-haspopup="dialog">
+        <span class="thumb-img"><img src="assets/thumb-gta-kidnap.jpg" alt="GTA V Shorts thumbnail reading Who Kidnap Michael, with Michael hanging upside down, a mystery man with a question mark face and the creator holding a red controller" width="720" height="1280" loading="lazy" decoding="async"><span class="thumb-view" aria-hidden="true">⤢ View full size</span></span>
+        <span class="thumb-body"><span class="pilltag lime">YouTube Shorts Thumbnail</span><h3>GTA V — Who Kidnapped Michael?</h3><p>GTA V Shorts thumbnail — Michael hanging upside down, mystery kidnapper.</p></span>
+      </button>
+      <button class="card thumb-card portrait reveal" id="thumbTrying" data-thumb-src="assets/thumb-gta-find-michael.jpg" data-thumb-orientation="portrait" data-thumb-meta="YouTube Shorts Thumbnail · 720 × 1280" data-thumb-title="GTA V — Trying Hard to Find Michael" data-thumb-caption="GTA V Shorts thumbnail — Trying hard to find Michael, with the cat-driving meme, dogs and the creator holding a controller." aria-label="View full size: GTA V Trying Hard to Find Michael Shorts thumbnail" aria-haspopup="dialog">
+        <span class="thumb-img"><img src="assets/thumb-gta-find-michael.jpg" alt="GTA V Shorts thumbnail reading Trying Hard to Find Michael, with a cat driving meme, a white car on the street and the creator holding a red controller" width="720" height="1280" loading="lazy" decoding="async"><span class="thumb-view" aria-hidden="true">⤢ View full size</span></span>
+        <span class="thumb-body"><span class="pilltag lime">YouTube Shorts Thumbnail</span><h3>GTA V — Trying Hard to Find Michael</h3><p>GTA V Shorts thumbnail — cat-driving meme and the search for Michael.</p></span>
+      </button>
+      <button class="card thumb-card landscape reveal" id="thumbFears" data-thumb-src="assets/thumb-fears-fathom.jpg" data-thumb-orientation="landscape" data-thumb-meta="YouTube Thumbnail · 1280 × 720" data-thumb-title="Fears to Fathom — Ironbark Lookout" data-thumb-caption="Horror YouTube thumbnail — Fears to Fathom Ironbark Lookout, with the watchtower, the hooded figure and the creator with a headset." aria-label="View full size: Fears to Fathom Ironbark Lookout thumbnail" aria-haspopup="dialog">
+        <span class="thumb-img"><img src="assets/thumb-fears-fathom.jpg" alt="Fears to Fathom Ironbark Lookout horror YouTube thumbnail, with a lit watchtower at night, a hooded figure and the creator with a headset" width="1280" height="720" loading="lazy" decoding="async"><span class="thumb-view" aria-hidden="true">⤢ View full size</span></span>
+        <span class="thumb-body"><span class="pilltag lime">YouTube Thumbnail</span><h3>Fears to Fathom — Ironbark Lookout</h3><p>Horror thumbnail — the Ironbark Lookout watchtower and the hooded figure.</p></span>
+      </button>
+    </div>
   </div>
 </section>
 
@@ -781,7 +987,7 @@ section[id]{scroll-margin-top:92px}
 <section id="services">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="sec-tag">02 — What I Do</span>
+      <span class="sec-tag">03 — What I Do</span>
       <h2>Everything your <span class="grad">Content Needs</span></h2>
       <p>For YouTubers, Instagram Creators, Startups &amp; Fitness Influencers. All videos delivered in <strong style="color:var(--lime)">4K Ultra HD Quality</strong>.</p>
     </div>
@@ -832,179 +1038,6 @@ section[id]{scroll-margin-top:92px}
         <div class="bar-row" role="listitem"><label>Alight Motion</label><div class="bar"><i style="--lvl:88%;--dur:6.3s;--bd:-.9s;background:linear-gradient(90deg,#febc2e,#ff4d7e)"></i></div><span class="bar-pct">88%</span></div>
         <div class="bar-row" role="listitem"><label>Canva Design</label><div class="bar"><i style="--lvl:90%;--dur:5.7s;--bd:-2.3s;background:linear-gradient(90deg,#c6ff3a,#febc2e)"></i></div><span class="bar-pct">90%</span></div>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= WORK ================= -->
-<section id="work">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="sec-tag">03 — Work</span>
-      <h2>Selected <span class="grad">Work</span></h2>
-      <p>Twenty-four real edits — tap any tile to play.</p>
-    </div>
-
-    <div id="reel" class="reel-frame reveal">
-      <div class="player">
-        <video id="reelVideo" src="assets/showreel.mp4" poster="assets/poster.jpg" preload="none" playsinline controls></video>
-        <span class="dur">0:11</span>
-        <button class="play-overlay" id="playOverlay" aria-label="Play showreel video">
-          <span class="play-btn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
-        </button>
-      </div>
-      <div class="reel-meta">
-        <h3>Insurance Journey — Motion Graphics Explainer</h3>
-        <span class="pilltag lime">Real Project</span><span class="pilltag">Motion Graphics</span><span class="pilltag">AI Voice Bot Promo</span><span class="pilltag">1280 × 720</span>
-      </div>
-    </div>
-
-    <div class="filterbar reveal" role="group" aria-label="Filter work" style="margin-top:30px">
-      <button class="fbtn on" data-filter="all">All</button>
-      <button class="fbtn" data-filter="motion">Motion Graphics</button>
-      <button class="fbtn" data-filter="reels">Reels &amp; Shorts</button>
-      <button class="fbtn" data-filter="youtube">YouTube</button>
-    </div>
-    <div class="work-3d-wrap"><canvas id="glWork" aria-hidden="true"></canvas>
-    <div class="grid" id="workGrid">
-      <button class="card work-card video-tile reveal" data-cat="youtube" id="workOnAirTile" data-video-src="assets/work-onair-podcast.mp4" data-video-poster="assets/work-onair-poster.jpg" data-video-title="On Air — Podcast Interview Edit" data-video-orient="landscape" data-video-caption="Podcast interview edit — 'On Air' show with guest Alakananda Agarwal" data-video-meta="1:21 · YouTube · Sound on" aria-label="Play On Air podcast interview edit, 1 minute 21 seconds" aria-haspopup="dialog">
-        <span class="thumb"><img src="assets/work-onair-poster.jpg" alt="Guest Alakananda Agarwal introduced in a purple split name-card, content creator and friend, On Air podcast edit" loading="lazy" decoding="async"><span class="thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="dur">1:21</span></span>
-        <span class="body"><span class="pilltag lime">YouTube · Podcast Edit</span><h3>On Air — Podcast Interview Edit</h3><p>Long-form podcast interview edit — two hosts in conversation with content creator Alakananda Agarwal, with sticker cutout animations, kinetic captions, B-roll overlays and a neon “On Air” end card. Tap to play ▶</p></span>
-      </button>
-      <button class="card work-card video-tile reveal" data-cat="youtube" id="workDistributionTile" data-video-src="assets/work-hyper-distribution.mp4" data-video-poster="assets/work-distribution-poster.jpg" data-video-title="Content Distribution — HYPER Explainer Edit" data-video-orient="landscape" data-video-caption="HYPER explainer edit — content distribution strategy" data-video-meta="0:49 · YouTube · Sound on" aria-label="Play Content Distribution HYPER explainer edit, 49 seconds" aria-haspopup="dialog">
-        <span class="thumb"><img src="assets/work-distribution-poster.jpg" alt="Speaker in front of big green DISTRIBUTION strategy kinetic typography, HYPER edit" loading="lazy" decoding="async"><span class="thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="dur">0:49</span></span>
-        <span class="body"><span class="pilltag lime">YouTube · HYPER Edit</span><h3>Content Distribution — HYPER Explainer Edit</h3><p>Landscape explainer on content distribution strategy, with kinetic typography, motion graphics, diagrams and captions. Tap to play ▶</p></span>
-      </button>
-      <button class="card work-card video-tile reveal" data-cat="motion" id="workReelTile" aria-label="Play the Insurance Journey showreel">
-        <span class="thumb"><img src="assets/poster.jpg" alt="Frame from the Insurance Journey motion graphics explainer video" loading="lazy" decoding="async"><span class="thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="dur">0:11</span></span>
-        <span class="body"><span class="pilltag lime">Motion Graphics · Real</span><h3>Insurance Journey — Explainer</h3><p>11-second golden-dark explainer with animated journey graphics. Tap to play the showreel above ▶</p></span>
-      </button>
-      <button class="card work-card video-tile portrait reveal" data-cat="reels" id="workZolieTile" data-video-src="assets/work-zolie-skin.mp4" data-video-poster="assets/work-zolie-poster.jpg" data-video-title="Zolie Skin Clinic — Laser Promo Edit" data-video-orient="portrait" data-video-caption="Promotional ad edit — laser hair reduction promo for Zolie Skin Clinic" data-video-meta="0:30 · Reels &amp; Shorts · Sound on" aria-label="Play Zolie Skin Clinic laser promo edit, 30 seconds" aria-haspopup="dialog">
-        <span class="thumb"><img src="assets/work-zolie-poster.jpg" alt="Clinic reception desk under a gold ZOLIE SKIN CLINIC wall logo, laser promo edit" loading="lazy" decoding="async"><span class="thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="dur">0:30</span></span>
-        <span class="body"><span class="pilltag lime">Reels &amp; Shorts · Promo Edit</span><h3>Zolie Skin Clinic — Laser Promo Edit</h3><p>Promotional ad edit for Zolie Skin Clinic — waxing and shaving pain-point opening, kinetic text overlays, ₹99 session offer cards and clinic reception footage, ending on the logo end card. Tap to play ▶</p></span>
-      </button>
-      <button class="card work-card video-tile portrait reveal" data-cat="reels" id="workRealEstateTile" data-video-src="assets/work-realestate-promo.mp4" data-video-poster="assets/work-realestate-poster.jpg" data-video-title="Real Estate — Agent Promo Edit" data-video-orient="portrait" data-video-caption="Promotional reel edit — real-estate agent promo with kinetic word animations and AR-style overlays" data-video-meta="0:15 · Reels &amp; Shorts · Sound on" aria-label="Play Real Estate agent promo edit, 15 seconds" aria-haspopup="dialog">
-        <span class="thumb"><img src="assets/work-realestate-poster.jpg" alt="Presenter in a modern kitchen with a 3D house model on the counter and Video, 3D Tours and Photo overlay labels, real-estate promo edit" loading="lazy" decoding="async"><span class="thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="dur">0:15</span></span>
-        <span class="body"><span class="pilltag lime">Reels &amp; Shorts · Promo Edit</span><h3>Real Estate — Agent Promo Edit</h3><p>Promotional agent reel — presenter in a modern kitchen with bold kinetic word animations, AR-style Photo / Video / 3D Tours labels, a 3D house model and a floor-plan graphic on the counter. Tap to play ▶</p></span>
-      </button>
-      <button class="card work-card video-tile portrait reveal" data-cat="reels" id="workSalaryTile" data-video-src="assets/work-salary-worth.mp4" data-video-poster="assets/work-salary-poster.jpg" data-video-title="Your Salary Is Not Your Worth — Business Explainer Edit" data-video-orient="portrait" data-video-caption="Business explainer edit — 'Your salary is not what you're worth': night-rooftop presenter with kinetic typography, Feel Tired / Capped / Stuck pills, Skill vs Drive cards, office cutaways, the story of Alex closing a $6,000 client, and a LINK end card, with MADE BY HYPER branding" data-video-meta="0:55 · Reels &amp; Shorts · Sound on" aria-label="Play Your Salary Is Not Your Worth business explainer edit, 55 seconds" aria-haspopup="dialog">
-        <span class="thumb"><img src="assets/work-salary-poster.jpg" alt="Presenter on a night rooftop gesturing toward the camera under YOUR SALARY IS NOT typography with a MADE BY HYPER mark, business explainer edit" loading="lazy" decoding="async"><span class="thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="dur">0:55</span></span>
-        <span class="body"><span class="pilltag lime">Reels &amp; Shorts · Explainer Edit</span><h3>Your Salary Is Not Your Worth — Business Explainer Edit</h3><p>Business coaching reel — “Your salary is not what you're worth” — a night-rooftop presenter with heavy kinetic typography, Feel Tired / Capped / Stuck pills, Skill vs Drive cards, office cutaways, the story of Alex closing a $6,000 client, and a LINK end card. Tap to play ▶</p></span>
-      </button>
-      <button class="card work-card video-tile portrait reveal" data-cat="reels" id="workSecularInspectorTile" data-video-src="assets/work-secular-inspector.mp4" data-video-poster="assets/work-secular-inspector-poster.jpg" data-video-title="Secular Inspector — Political Commentary Edit" data-video-orient="portrait" data-video-caption="Political commentary edit — presenter in a POLICE cap at a studio mic introducing himself as the Secular Inspector, with subject info cards, bold typography cards, a Mahabharat chariot illustration, animated India/Bangladesh maps, protest photo collages, a tweet screenshot card, party-logo graphics, split-screen presenter/layout combos and a HYPER outro" data-video-meta="1:02 · Reels &amp; Shorts · Sound on" aria-label="Play Secular Inspector political commentary edit, 1 minute 2 seconds" aria-haspopup="dialog">
-        <span class="thumb"><img src="assets/work-secular-inspector-poster.jpg" alt="Presenter in a POLICE cap speaking into a studio microphone with a SECULAR INSPECTOR subtitle, political commentary edit" loading="lazy" decoding="async"><span class="thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="dur">1:02</span></span>
-        <span class="body"><span class="pilltag lime">Reels &amp; Shorts · Explainer Edit</span><h3>Secular Inspector — Political Commentary Edit</h3><p>Commentary explainer edit — a presenter in a POLICE cap at a studio mic, introducing himself as the Secular Inspector, with dense motion graphics: subject info cards, bold typography cards, a Mahabharat chariot illustration, animated India/Bangladesh maps, protest photo collages, a tweet screenshot card, party-logo graphics and split-screen layouts, ending on a HYPER outro. Tap to play ▶</p></span>
-      </button>
-      <button class="card work-card video-tile portrait reveal" data-cat="reels" id="workTradingTile" data-video-src="assets/work-trading-explainer.mp4" data-video-poster="assets/work-trading-poster.jpg" data-video-title="Intra Day vs Swing — Trading Explainer Edit" data-video-orient="portrait" data-video-caption="Finance explainer edit — intra day vs swing trading, with bold animated keyword overlays" data-video-meta="1:02 · Reels &amp; Shorts · Sound on" aria-label="Play Intra Day vs Swing trading explainer edit, 1 minute 2 seconds" aria-haspopup="dialog">
-        <span class="thumb"><img src="assets/work-trading-poster.jpg" alt="Presenter with glasses gesturing in front of a multi-monitor stock-chart wall, trading explainer edit" loading="lazy" decoding="async"><span class="thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="dur">1:02</span></span>
-        <span class="body"><span class="pilltag lime">Reels &amp; Shorts · Explainer Edit</span><h3>Intra Day vs Swing — Trading Explainer Edit</h3><p>Finance education reel — a presenter explaining intra day vs swing trading, with bold animated keyword overlays, calendar graphics, phone chart cutaways and a comment end card. Tap to play ▶</p></span>
-      </button>
-      <button class="card work-card video-tile portrait reveal" data-cat="reels" id="workTradingInvestmentTile" data-video-src="assets/work-trading-investment.mp4" data-video-poster="assets/work-trading-investment-poster.jpg" data-video-title="Trading vs Investment — Finance Explainer Edit" data-video-orient="portrait" data-video-caption="Finance explainer edit — trading vs investment, with animated ₹500 note graphics, falling-arrow charts, a discipline / strategy / risk list, piggy-bank growth graphics and a wealth-tree graphic" data-video-meta="1:10 · Reels &amp; Shorts · Sound on" aria-label="Play Trading vs Investment finance explainer edit, 1 minute 10 seconds" aria-haspopup="dialog">
-        <span class="thumb"><img src="assets/work-trading-investment-poster.jpg" alt="Presenter with glasses with a fan of ₹500 notes spread behind his head, trading vs investment finance explainer edit" loading="lazy" decoding="async"><span class="thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="dur">1:10</span></span>
-        <span class="body"><span class="pilltag lime">Reels &amp; Shorts · Explainer Edit</span><h3>Trading vs Investment — Finance Explainer Edit</h3><p>Finance education reel — the same presenter asking trading vs investment: which makes more money? With glass Trading / Investment labels, a fan of ₹500 notes, red falling-arrow charts, a Discipline / Strategy / Risk Management list, piggy-bank growth graphics, compounding phone cutaways and a wealth-tree graphic. Tap to play ▶</p></span>
-      </button>
-      <button class="card work-card video-tile portrait reveal" data-cat="reels" id="workTradingMistakesTile" data-video-src="assets/work-trading-mistakes.mp4" data-video-poster="assets/work-trading-mistakes-poster.jpg" data-video-title="3 Trading Mistakes — Finance Explainer Edit" data-video-orient="portrait" data-video-caption="Finance explainer edit — 3 trading mistakes: revenge trading, shifting your stop-loss, and trading without a setup, with animated strategy, LOSS/PROFIT, numbered-diamond and piggy-bank graphics" data-video-meta="1:09 · Reels &amp; Shorts · Sound on" aria-label="Play 3 Trading Mistakes finance explainer edit, 1 minute 9 seconds" aria-haspopup="dialog">
-        <span class="thumb"><img src="assets/work-trading-mistakes-poster.jpg" alt="Presenter with glasses in front of a big pink piggy-bank with green rising arrows and +63% graphics, 3 trading mistakes finance explainer edit" loading="lazy" decoding="async"><span class="thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="dur">1:09</span></span>
-        <span class="body"><span class="pilltag lime">Reels &amp; Shorts · Explainer Edit</span><h3>3 Trading Mistakes — Finance Explainer Edit</h3><p>Finance education reel — the same presenter on the 3 trading mistakes that cost traders: revenge trading, shifting your stop-loss, and trading without a setup. With a chess-piece Strategy graphic, LOSS/PROFIT toggle pills, purple numbered diamonds 1-2-3, a stressed-trader cutaway, a Mr Bean waiting meme, piggy-bank growth graphics with rising % counters, phone portfolio cutaways and a SUBSCRIBE end card. Tap to play ▶</p></span>
-      </button>
-      <button class="card work-card video-tile portrait reveal" data-cat="motion" id="workBooksTile" data-video-src="assets/work-books-explainer.mp4" data-video-poster="assets/work-books-poster.jpg" data-video-title="Why Read Books — Kinetic Explainer Edit" data-video-orient="portrait" data-video-caption="Kinetic explainer edit — why should we read books?" data-video-meta="0:23 · Motion Graphics · Sound on" aria-label="Play Why Read Books kinetic explainer edit, 23 seconds" aria-haspopup="dialog">
-        <span class="thumb"><img src="assets/work-books-poster.jpg" alt="Girl and her dog sailing a red paper boat through a photo-filled room under it's kind of emotions kinetic typography, books explainer edit" loading="lazy" decoding="async"><span class="thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="dur">0:23</span></span>
-        <span class="body"><span class="pilltag lime">Motion Graphics · Explainer</span><h3>Why Read Books — Kinetic Explainer Edit</h3><p>Kinetic-typography explainer — “Why should we read books?” — paper-craft illustrations, an open book, a crumpled-paper brain, an hours counter, and a girl with her dog sailing a red paper boat, ending on a purple HYPER card. Tap to play ▶</p></span>
-      </button>
-      <button class="card work-card video-tile portrait reveal" data-cat="motion" id="workMotionTile" data-video-src="assets/work-motion-design.mp4" data-video-poster="assets/work-motion-poster.jpg" data-video-title="Motion Design — Kinetic Type Edit" data-video-orient="portrait" data-video-caption="Motion-design showcase — kinetic typography rising out of an editing timeline" data-video-meta="0:15 · Motion Graphics · Sound on" aria-label="Play Motion Design kinetic type edit, 15 seconds" aria-haspopup="dialog">
-        <span class="thumb"><img src="assets/work-motion-poster.jpg" alt="Its motion Design kinetic typography with a big eye graphic and green leaves rising out of an editing timeline" loading="lazy" decoding="async"><span class="thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="dur">0:15</span></span>
-        <span class="body"><span class="pilltag lime">Motion Graphics · Showcase</span><h3>Motion Design — Kinetic Type Edit</h3><p>Motion-design explainer reel — “Ever Wonder?… It’s not magic, it’s Motion Design” — kinetic typography, visual metaphors and emotion faces, ending on a purple HYPER card. Tap to play ▶</p></span>
-      </button>
-      <button class="card work-card video-tile portrait reveal" data-cat="motion" id="workConsistencyTile" data-video-src="assets/work-consistency-breakdown.mp4" data-video-poster="assets/work-consistency-poster.jpg" data-video-title="Consistency — Editing Breakdown Edit" data-video-orient="portrait" data-video-caption="Split-screen editing breakdown — the finished motivational motion-design piece plays on top while its Alight Motion timeline with layered groups plays in sync below" data-video-meta="0:16 · Motion Graphics · Sound on" aria-label="Play Consistency editing breakdown edit, 16 seconds" aria-haspopup="dialog">
-        <span class="thumb"><img src="assets/work-consistency-poster.jpg" alt="Crowned gold skull under Consistency isn't EXISTING typography above an Alight Motion timeline with coloured layer bars, editing breakdown edit" loading="lazy" decoding="async"><span class="thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="dur">0:16</span></span>
-        <span class="body"><span class="pilltag lime">Motion Graphics · Editing Breakdown</span><h3>Consistency — Editing Breakdown Edit</h3><p>Split-screen editing breakdown — the finished “Consistency isn't existing, it's exhausting…” motion-design piece plays on top while its Alight Motion timeline, with Group and text layers in coloured bars, plays in sync below. Tap to play ▶</p></span>
-      </button>
-      <button class="card work-card video-tile portrait reveal" data-cat="motion" id="workWonderTile" data-video-src="assets/work-wonder-lyric.mp4" data-video-poster="assets/work-wonder-poster.jpg" data-video-title="I Wonder — Lyric Typography Edit" data-video-orient="portrait" data-video-caption="Kinetic-typography lyric video — 'I Wonder' with blue chat-bubble lyrics, black-and-white portraits, Instagram-post mockups and a HYPER end card" data-video-meta="0:35 · Motion Graphics · Sound on" aria-label="Play I Wonder lyric typography edit, 35 seconds" aria-haspopup="dialog">
-        <span class="thumb"><img src="assets/work-wonder-poster.jpg" alt="Stacked blue chat bubbles reading When I will find the one with a gold heart outline, I Wonder lyric typography edit" loading="lazy" decoding="async"><span class="thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="dur">0:35</span></span>
-        <span class="body"><span class="pilltag lime">Motion Graphics · Lyric Video</span><h3>I Wonder — Lyric Typography Edit</h3><p>Kinetic-typography lyric video — “I Wonder” — blue chat-bubble lyrics stacking over a gold heart outline, black-and-white portraits, Instagram-post mockups and a HYPER end card. Tap to play ▶</p></span>
-      </button>
-      <button class="card work-card video-tile portrait reveal" data-cat="reels" id="workGeminiTile" data-video-src="assets/work-gemini-reel.mp4" data-video-poster="assets/work-gemini-poster.jpg" data-video-title="Gemini Omni — AI Video Editing Reel" data-video-orient="portrait" data-video-caption="Sample edit — vertical reel" data-video-meta="0:15 · Reels &amp; Shorts · Sound on" aria-label="Play Gemini Omni AI video editing reel, 15 seconds" aria-haspopup="dialog">
-        <span class="thumb"><img src="assets/work-gemini-poster.jpg" alt="Speaker presenting Google Gemini Omni in a vertical reel with bold animated captions" loading="lazy" decoding="async"><span class="thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="dur">0:15</span></span>
-        <span class="body"><span class="pilltag lime">Reels &amp; Shorts · Sample Edit</span><h3>Gemini Omni — AI Video Editing Reel</h3><p>Vertical talking-head reel on Google Gemini Omni, with bold animated captions, motion graphics and split-screen before/after shots. Tap to play ▶</p></span>
-      </button>
-      <button class="card work-card video-tile portrait reveal" data-cat="reels" id="workMustangTile" data-video-src="assets/work-mustang-hyper.mp4" data-video-poster="assets/work-mustang-poster.jpg" data-video-title="Mustang — HYPER VFX Car Edit" data-video-orient="portrait" data-video-caption="HYPER montage — cinematic VFX car edit" data-video-meta="0:18 · Reels &amp; Shorts · Sound on" aria-label="Play Mustang HYPER VFX car edit, 18 seconds" aria-haspopup="dialog">
-        <span class="thumb"><img src="assets/work-mustang-poster.jpg" alt="Blue Ford Mustang in side profile under a large HYPER title, cinematic VFX car edit" loading="lazy" decoding="async"><span class="thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="dur">0:18</span></span>
-        <span class="body"><span class="pilltag lime">Reels &amp; Shorts · HYPER Edit</span><h3>Mustang — HYPER VFX Car Edit</h3><p>Cinematic VFX car montage — blue Mustang with HYPER title treatments, colour-shift and glitch transitions, and an exploding-parts assembly sequence. Tap to play ▶</p></span>
-      </button>
-      <button class="card work-card video-tile portrait reveal" data-cat="reels" id="workGtrTile" data-video-src="assets/work-gtr-hyper.mp4" data-video-poster="assets/work-gtr-poster.jpg" data-video-title="GT-R — HYPER Night Edit" data-video-orient="portrait" data-video-caption="HYPER montage — cinematic night car edit" data-video-meta="0:15 · Reels &amp; Shorts · Sound on" aria-label="Play GT-R HYPER night edit, 15 seconds" aria-haspopup="dialog">
-        <span class="thumb"><img src="assets/work-gtr-poster.jpg" alt="Blue Nissan GT-R front view at night with red and white HYPER EDITZ title, cinematic car edit" loading="lazy" decoding="async"><span class="thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="dur">0:15</span></span>
-        <span class="body"><span class="pilltag lime">Reels &amp; Shorts · HYPER Edit</span><h3>GT-R — HYPER Night Edit</h3><p>Cinematic night car montage — blue Nissan GT-R in a parking structure, HYPER EDITZ title animation and slick match cuts through headlight, taillight and wheel close-ups. Tap to play ▶</p></span>
-      </button>
-      <button class="card work-card video-tile portrait reveal" data-cat="reels" id="workHuracanTile" data-video-src="assets/work-huracan-hyper.mp4" data-video-poster="assets/work-huracan-poster.jpg" data-video-title="Huracán — HYPER Glow Edit" data-video-orient="portrait" data-video-caption="HYPER montage — glowing night car edit" data-video-meta="0:14 · Reels &amp; Shorts · Sound on" aria-label="Play Huracán HYPER glow edit, 14 seconds" aria-haspopup="dialog">
-        <span class="thumb"><img src="assets/work-huracan-poster.jpg" alt="Lime-green Lamborghini Huracán at night with a glowing green aura and polaroid photo frames around it, HYPER edit" loading="lazy" decoding="async"><span class="thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="dur">0:14</span></span>
-        <span class="body"><span class="pilltag lime">Reels &amp; Shorts · HYPER Edit</span><h3>Huracán — HYPER Glow Edit</h3><p>Glowing night car montage — lime-green Lamborghini Huracán with a neon aura and polaroid frame overlays, rear shots at a petrol station and a glowing HYPER end card. Tap to play ▶</p></span>
-      </button>
-      <button class="card work-card video-tile portrait reveal" data-cat="reels" id="workTysonTile" data-video-src="assets/work-tyson-hyper.mp4" data-video-poster="assets/work-tyson-poster.jpg" data-video-title="Mike Tyson — HYPER Fan Edit" data-video-orient="portrait" data-video-caption="HYPER fan edit — documentary-style edit cut from archival Tyson footage (fan edit, no official association)" data-video-meta="0:25 · Reels &amp; Shorts · Sound on" aria-label="Play Mike Tyson HYPER fan edit, 25 seconds" aria-haspopup="dialog">
-        <span class="thumb"><img src="assets/work-tyson-poster.jpg" alt="Mike Tyson wearing championship belts under A WORLD CHAMPION typography, rising out of an editing timeline, HYPER fan edit" loading="lazy" decoding="async"><span class="thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="dur">0:25</span></span>
-        <span class="body"><span class="pilltag lime">Reels &amp; Shorts · Fan Edit</span><h3>Mike Tyson — HYPER Fan Edit</h3><p>Documentary-style fan edit — “This is Mike Tyson, a world champion” — bold serif typography rising out of an editing timeline, archival fight footage and interview clips, ending on a purple HYPER card. Fan edit, no official association. Tap to play ▶</p></span>
-      </button>
-      <button class="card work-card video-tile portrait reveal" data-cat="reels" id="workVerstappenTile" data-video-src="assets/work-verstappen-hyper.mp4" data-video-poster="assets/work-verstappen-poster.jpg" data-video-title="Max Verstappen — HYPER Fan Edit" data-video-orient="portrait" data-video-caption="HYPER fan edit — F1 montage cut from broadcast race footage (fan edit, no official association)" data-video-meta="0:21 · Reels &amp; Shorts · Sound on" aria-label="Play Max Verstappen HYPER fan edit, 21 seconds" aria-haspopup="dialog">
-        <span class="thumb"><img src="assets/work-verstappen-poster.jpg" alt="Max Verstappen celebrating in his Red Bull race suit under a MAX Verstappen title card, Made by HYPER, black-and-white F1 fan edit" loading="lazy" decoding="async"><span class="thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="dur">0:21</span></span>
-        <span class="body"><span class="pilltag lime">Reels &amp; Shorts · Fan Edit</span><h3>Max Verstappen — HYPER Fan Edit</h3><p>F1 fan edit — black-and-white “MAX Verstappen / Made by HYPER” title card opening into a Red Bull Racing on-track montage with HYPER EDITZ branding. Fan edit, no official association. Tap to play ▶</p></span>
-      </button>
-      <button class="card work-card video-tile portrait reveal" data-cat="reels" id="workBillieTile" data-video-src="assets/work-billie-hyper.mp4" data-video-poster="assets/work-billie-poster.jpg" data-video-title="Billie Eilish — HYPER Fan Edit" data-video-orient="portrait" data-video-caption="HYPER fan edit — moody music edit cut from the 'Happier Than Ever' music-video footage, with single lyric words flashing on screen and a glowing HYPER lightning end card (fan edit, no official association)" data-video-meta="0:19 · Reels &amp; Shorts · Sound on" aria-label="Play Billie Eilish HYPER fan edit, 19 seconds" aria-haspopup="dialog">
-        <span class="thumb"><img src="assets/work-billie-poster.jpg" alt="Billie Eilish close-up with wet hair strands across her face in deep-blue light, under a NO lyric word and a MADE BY HYPER credit, HYPER fan edit" loading="lazy" decoding="async"><span class="thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="dur">0:19</span></span>
-        <span class="body"><span class="pilltag lime">Reels &amp; Shorts · Fan Edit</span><h3>Billie Eilish — HYPER Fan Edit</h3><p>Moody music fan edit — “Happier Than Ever” footage in deep-blue and black-and-white grading, single lyric words flashing on screen — NO, DON'T, LIE — wet-hair rain imagery and a glowing HYPER lightning end card. Fan edit, no official association. Tap to play ▶</p></span>
-      </button>
-      <button class="card work-card video-tile portrait reveal" data-cat="reels" id="workPeterGwenTile" data-video-src="assets/work-peter-gwen-hyper.mp4" data-video-poster="assets/work-peter-gwen-poster.jpg" data-video-title="Peter &amp; Gwen — HYPER Fan Edit" data-video-orient="portrait" data-video-caption="HYPER fan edit — romantic Peter Parker &amp; Gwen Stacy edit cut from The Amazing Spider-Man film footage, with glowing Hindi shayari-style typography, floating pink neon hearts and sparkle particles, ending on a HYPER MADE THAT card (fan edit, no official association)" data-video-meta="0:22 · Reels &amp; Shorts · Sound on" aria-label="Play Peter and Gwen HYPER fan edit, 22 seconds" aria-haspopup="dialog">
-        <span class="thumb"><img src="assets/work-peter-gwen-poster.jpg" alt="Peter Parker and Gwen Stacy face to face in profile under glowing pink SAMBHAL typography, HYPER fan edit" loading="lazy" decoding="async"><span class="thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="dur">0:22</span></span>
-        <span class="body"><span class="pilltag lime">Reels &amp; Shorts · Fan Edit</span><h3>Peter &amp; Gwen — HYPER Fan Edit</h3><p>Romantic fan edit — Peter Parker &amp; Gwen Stacy from The Amazing Spider-Man films, glowing Hindi shayari-style typography timed to the song, floating pink neon hearts and sparkle particles, ending on a “HYPER MADE THAT” card. Fan edit, no official association. Tap to play ▶</p></span>
-      </button>
-      <button class="card work-card video-tile portrait reveal" data-cat="reels" id="workPennywiseTile" data-video-src="assets/work-pennywise-hyper.mp4" data-video-poster="assets/work-pennywise-poster.jpg" data-video-title="Pennywise — HYPER Fan Edit" data-video-orient="portrait" data-video-caption="HYPER fan edit — meme edit cut from IT footage (fan edit, no official association)" data-video-meta="0:17 · Reels &amp; Shorts · Sound on" aria-label="Play Pennywise HYPER fan edit, 17 seconds" aria-haspopup="dialog">
-        <span class="thumb"><img src="assets/work-pennywise-poster.jpg" alt="Pennywise clown close-up under an EVERYONE SCARED OF PANNEWYISE title bar, HYPER fan edit" loading="lazy" decoding="async"><span class="thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="dur">0:17</span></span>
-        <span class="body"><span class="pilltag lime">Reels &amp; Shorts · Fan Edit</span><h3>Pennywise — HYPER Fan Edit</h3><p>Meme fan edit — “Everyone scared of Pennywise… Meanwhile: Richie” — fast velocity cuts through IT footage, ending on a lightning HYPER end card. Fan edit, no official association. Tap to play ▶</p></span>
-      </button>
-      <button class="card work-card video-tile portrait reveal" data-cat="reels" id="workPennywiseSmileTile" data-video-src="assets/work-pennywise-smile.mp4" data-video-poster="assets/work-pennywise-smile-poster.jpg" data-video-title="Pennywise Smile — HYPER Fan Edit" data-video-orient="portrait" data-video-caption="HYPER fan edit — late-night talk-show interview with Pennywise's actor doing the Pennywise smile, the clown face composited on his shirt, then a horror montage of IT footage ending on a glowing HYPER card (fan edit, no official association)" data-video-meta="0:36 · Reels &amp; Shorts · Sound on" aria-label="Play Pennywise Smile HYPER fan edit, 36 seconds" aria-haspopup="dialog">
-        <span class="thumb"><img src="assets/work-pennywise-smile-poster.jpg" alt="Actor smiling and pointing at the Pennywise clown face composited on his shirt during a talk-show interview, HYPER fan edit" loading="lazy" decoding="async"><span class="thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="dur">0:36</span></span>
-        <span class="body"><span class="pilltag lime">Reels &amp; Shorts · Fan Edit</span><h3>Pennywise Smile — HYPER Fan Edit</h3><p>Fan edit — “there's something about that smile…” — a late-night talk-show interview with Pennywise's actor doing the smile, the clown face composited on his shirt, then a glowing horror montage of IT clips and a HYPER end card. Fan edit, no official association. Tap to play ▶</p></span>
-      </button>
-    </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= THUMBNAILS ================= -->
-<section id="thumbnails">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="sec-tag">Thumbnails</span>
-      <h2>Thumbnails</h2>
-      <p>Seven thumbnail designs — tap any thumbnail to view it full size. YouTube and Shorts thumbnails designed to get the click.</p>
-    </div>
-    <div class="grid" id="thumbGrid">
-      <button class="card thumb-card landscape reveal" id="thumbResidentEvil" data-thumb-src="assets/thumb-resident-evil.jpg" data-thumb-orientation="landscape" data-thumb-meta="YouTube Thumbnail · 1280 × 720" data-thumb-title="Resident Evil Requiem #2 — Gaming Thumbnail" data-thumb-caption="Gaming YouTube thumbnail — Resident Evil Requiem #2, red horror style with the creator and the game character." aria-label="View full size: Resident Evil Requiem number 2 gaming thumbnail" aria-haspopup="dialog">
-        <span class="thumb-img"><img src="assets/thumb-resident-evil.jpg" alt="Resident Evil Requiem number 2 gaming YouTube thumbnail — creator with headphones holding a pistol beside the blonde game character, red horror background" width="1280" height="720" loading="lazy" decoding="async"><span class="thumb-view" aria-hidden="true">⤢ View full size</span></span>
-        <span class="thumb-body"><span class="pilltag lime">YouTube Thumbnail</span><h3>Resident Evil Requiem #2 — Gaming Thumbnail</h3><p>Gaming thumbnail in a red horror style — Resident Evil Requiem #2.</p></span>
-      </button>
-      <button class="card thumb-card landscape reveal" id="thumbGtaMichael" data-thumb-src="assets/thumb-gta-michael.jpg" data-thumb-orientation="landscape" data-thumb-meta="YouTube Thumbnail · 1280 × 720" data-thumb-title="GTA V — Finally Michael Ko Bacha Leya" data-thumb-caption="GTA V YouTube thumbnail — Michael rescued, with gameplay stills and the creator holding a controller." aria-label="View full size: GTA V Finally Michael Ko Bacha Leya thumbnail" aria-haspopup="dialog">
-        <span class="thumb-img"><img src="assets/thumb-gta-michael.jpg" alt="GTA V YouTube thumbnail reading Finally Michael Ko Bacha Leya, with Michael gameplay stills and the creator holding a red controller" width="1280" height="720" loading="lazy" decoding="async"><span class="thumb-view" aria-hidden="true">⤢ View full size</span></span>
-        <span class="thumb-body"><span class="pilltag lime">YouTube Thumbnail</span><h3>GTA V — Finally Michael Ko Bacha Leya</h3><p>GTA V thumbnail — Michael rescued, with gameplay stills around the creator.</p></span>
-      </button>
-      <button class="card thumb-card landscape reveal" id="thumbGtaDafan" data-thumb-src="assets/thumb-gta-dafan.jpg" data-thumb-orientation="landscape" data-thumb-meta="YouTube Thumbnail · 1280 × 720" data-thumb-title="GTA V #4 — Kuch Sach Kabhi Dafan Nahi Hote" data-thumb-caption="GTA V number 4 YouTube thumbnail — snowy funeral scene with photo stills and the creator holding a controller." aria-label="View full size: GTA V number 4 Kuch Sach Kabhi Dafan Nahi Hote thumbnail" aria-haspopup="dialog">
-        <span class="thumb-img"><img src="assets/thumb-gta-dafan.jpg" alt="GTA V number 4 YouTube thumbnail reading Kuch Sach Kabhi Dafan Nahi Hote, snowy funeral scene with photo stills and the creator holding a red controller" width="1280" height="720" loading="lazy" decoding="async"><span class="thumb-view" aria-hidden="true">⤢ View full size</span></span>
-        <span class="thumb-body"><span class="pilltag lime">YouTube Thumbnail</span><h3>GTA V #4 — Kuch Sach Kabhi Dafan Nahi Hote</h3><p>GTA V #4 thumbnail — snowy funeral scene with photo stills.</p></span>
-      </button>
-      <button class="card thumb-card landscape reveal" id="thumbRoom206" data-thumb-src="assets/thumb-room206.jpg" data-thumb-orientation="landscape" data-thumb-meta="YouTube Thumbnail · 1280 × 720" data-thumb-title="Resident Evil Requiem — Room 206 Me Kya Hai?" data-thumb-caption="Gaming YouTube thumbnail — Resident Evil Requiem, Room 206 mystery with the zombie and the creator with a headset." aria-label="View full size: Resident Evil Requiem Room 206 Me Kya Hai thumbnail" aria-haspopup="dialog">
-        <span class="thumb-img"><img src="assets/thumb-room206.jpg" alt="Resident Evil Requiem YouTube thumbnail reading Room 206 Me Kya Hai, with a zombie, gameplay photo stills and the creator with a headset" width="1280" height="720" loading="lazy" decoding="async"><span class="thumb-view" aria-hidden="true">⤢ View full size</span></span>
-        <span class="thumb-body"><span class="pilltag lime">YouTube Thumbnail</span><h3>Resident Evil Requiem — Room 206 Me Kya Hai?</h3><p>Resident Evil Requiem thumbnail — the Room 206 mystery, zombie and creator.</p></span>
-      </button>
-      <button class="card thumb-card portrait reveal" id="thumbKidnap" data-thumb-src="assets/thumb-gta-kidnap.jpg" data-thumb-orientation="portrait" data-thumb-meta="YouTube Shorts Thumbnail · 720 × 1280" data-thumb-title="GTA V — Who Kidnapped Michael?" data-thumb-caption="GTA V Shorts thumbnail — Who kidnapped Michael, with Michael hanging upside down and the mystery man." aria-label="View full size: GTA V Who Kidnapped Michael Shorts thumbnail" aria-haspopup="dialog">
-        <span class="thumb-img"><img src="assets/thumb-gta-kidnap.jpg" alt="GTA V Shorts thumbnail reading Who Kidnap Michael, with Michael hanging upside down, a mystery man with a question mark face and the creator holding a red controller" width="720" height="1280" loading="lazy" decoding="async"><span class="thumb-view" aria-hidden="true">⤢ View full size</span></span>
-        <span class="thumb-body"><span class="pilltag lime">YouTube Shorts Thumbnail</span><h3>GTA V — Who Kidnapped Michael?</h3><p>GTA V Shorts thumbnail — Michael hanging upside down, mystery kidnapper.</p></span>
-      </button>
-      <button class="card thumb-card portrait reveal" id="thumbTrying" data-thumb-src="assets/thumb-gta-find-michael.jpg" data-thumb-orientation="portrait" data-thumb-meta="YouTube Shorts Thumbnail · 720 × 1280" data-thumb-title="GTA V — Trying Hard to Find Michael" data-thumb-caption="GTA V Shorts thumbnail — Trying hard to find Michael, with the cat-driving meme, dogs and the creator holding a controller." aria-label="View full size: GTA V Trying Hard to Find Michael Shorts thumbnail" aria-haspopup="dialog">
-        <span class="thumb-img"><img src="assets/thumb-gta-find-michael.jpg" alt="GTA V Shorts thumbnail reading Trying Hard to Find Michael, with a cat driving meme, a white car on the street and the creator holding a red controller" width="720" height="1280" loading="lazy" decoding="async"><span class="thumb-view" aria-hidden="true">⤢ View full size</span></span>
-        <span class="thumb-body"><span class="pilltag lime">YouTube Shorts Thumbnail</span><h3>GTA V — Trying Hard to Find Michael</h3><p>GTA V Shorts thumbnail — cat-driving meme and the search for Michael.</p></span>
-      </button>
-      <button class="card thumb-card landscape reveal" id="thumbFears" data-thumb-src="assets/thumb-fears-fathom.jpg" data-thumb-orientation="landscape" data-thumb-meta="YouTube Thumbnail · 1280 × 720" data-thumb-title="Fears to Fathom — Ironbark Lookout" data-thumb-caption="Horror YouTube thumbnail — Fears to Fathom Ironbark Lookout, with the watchtower, the hooded figure and the creator with a headset." aria-label="View full size: Fears to Fathom Ironbark Lookout thumbnail" aria-haspopup="dialog">
-        <span class="thumb-img"><img src="assets/thumb-fears-fathom.jpg" alt="Fears to Fathom Ironbark Lookout horror YouTube thumbnail, with a lit watchtower at night, a hooded figure and the creator with a headset" width="1280" height="720" loading="lazy" decoding="async"><span class="thumb-view" aria-hidden="true">⤢ View full size</span></span>
-        <span class="thumb-body"><span class="pilltag lime">YouTube Thumbnail</span><h3>Fears to Fathom — Ironbark Lookout</h3><p>Horror thumbnail — the Ironbark Lookout watchtower and the hooded figure.</p></span>
-      </button>
     </div>
   </div>
 </section>
@@ -1391,15 +1424,28 @@ document.querySelectorAll('[data-dup]').forEach(function(t){
 (function(){
   var v = document.getElementById('reelVideo'), ov = document.getElementById('playOverlay');
   function playReel(){
+    /* Full watch: restart from the beginning, sound on, controls on.
+       (In preview mode the reel loops its light preview encode silently
+       under the overlay; a full watch swaps to the full original file,
+       unmutes it, adds controls and restarts it.) */
+    var full = v.getAttribute('data-full-src');
+    if(full && v.getAttribute('src') !== full) v.src = full;
+    ov.classList.remove('previewing');
+    v.muted = false; v.loop = false; v.setAttribute('controls','');
+    try{ v.currentTime = 0; }catch(e){}
     var p = v.play();
     if(p && p.catch) p.catch(function(){
       v.addEventListener('canplay', function h(){ v.removeEventListener('canplay', h); v.play().catch(function(){}); });
     });
   }
   ov.addEventListener('click', playReel);
-  v.addEventListener('play', function(){ ov.classList.add('hidden'); });
+  v.addEventListener('play', function(){ if(!v.muted) ov.classList.add('hidden'); });
   v.addEventListener('pause', function(){ ov.classList.remove('hidden'); });
-  v.addEventListener('ended', function(){ ov.classList.remove('hidden'); });
+  v.addEventListener('ended', function(){
+    /* Finished a full watch: return to the silent looping preview. */
+    ov.classList.remove('hidden');
+    document.dispatchEvent(new Event('reel:back-to-preview'));
+  });
   document.getElementById('workReelTile').addEventListener('click', function(){
     document.getElementById('reel').scrollIntoView({behavior:'smooth', block:'center'});
     setTimeout(function(){ playReel(); }, 550);
@@ -1443,6 +1489,7 @@ document.querySelectorAll('.fbtn').forEach(function(b){
     v.src = tile.getAttribute('data-video-src');
     lb.hidden = false;
     document.body.style.overflow = 'hidden';
+    document.dispatchEvent(new Event('pv:pause'));
     var main = document.getElementById('reelVideo');
     if(main && !main.paused) main.pause();
     v.muted = false;
@@ -1472,6 +1519,7 @@ document.querySelectorAll('.fbtn').forEach(function(b){
     v.load();
     lb.hidden = true;
     document.body.style.overflow = '';
+    document.dispatchEvent(new Event('pv:resume'));
     if(lastTile) lastTile.focus();
   }
   document.querySelectorAll('[data-video-src]').forEach(function(tile){
@@ -1624,35 +1672,21 @@ document.getElementById('hireForm').addEventListener('submit', function(e){
     new THREE.MeshStandardMaterial({color: LIME, emissive: LIME, emissiveIntensity: 0.35, roughness: 0.25, metalness: 0.3})
   );
   tri.position.set(0.08, 0, 0.22); heroG.add(tri);
-  var ringA = new THREE.Mesh(new THREE.TorusGeometry(3.05, 0.035, 10, 90),
-    new THREE.MeshStandardMaterial({color: VIOLET, emissive: VIOLET, emissiveIntensity: 0.5, roughness: 0.4}));
-  ringA.rotation.x = Math.PI/2.4; world.add(ringA);
-  var ringB = new THREE.Mesh(new THREE.TorusGeometry(3.6, 0.028, 10, 90),
-    new THREE.MeshStandardMaterial({color: CYAN, emissive: CYAN, emissiveIntensity: 0.45, roughness: 0.4}));
-  ringB.rotation.x = Math.PI/1.7; ringB.rotation.y = 0.5; world.add(ringB);
+  /* The coloured orbiting rings that used to circle the play disc (the
+     violet and cyan tilted rings plus the green/violet/cyan gyroscope
+     cage) were removed at the owner's request — they made the stage
+     look cluttered. Everything else in the scene is unchanged. */
 
-  /* ---- TAGDA ADDITION: gyroscope cage + floating editing-software logo cubes ----
+  /* ---- floating editing-software logo cubes ----
      All inside this one hero renderer (no new WebGL context, so phones
-     pay almost nothing extra): three counter-rotating emissive rings cage
-     the play disc, six glowing logo cubes for the editing tools Yash
-     actually uses orbit it in an ellipse, and a tap/click on the stage
-     fires a HYPER BURST — shockwave rings, a light flash and a camera
-     punch-in. Loops forever, like everything else on this page. The
-     logos are drawn as text badges (initials + tool name) on canvas
-     textures, in each tool's own colours — the same badge style the
-     Tech Stack orbit already uses. */
-  var gyroSeg = mobile ? 48 : 80;
+     pay almost nothing extra): six glowing logo cubes for the editing
+     tools Yash actually uses orbit the play disc in an ellipse, and a
+     tap/click on the stage fires a HYPER BURST — shockwave rings, a
+     light flash and a camera punch-in. Loops forever, like everything
+     else on this page. The logos are drawn as text badges (initials +
+     tool name) on canvas textures, in each tool's own colours — the
+     same badge style the Tech Stack orbit already uses. */
   var gyro = new THREE.Group(); world.add(gyro);
-  var gyroRings = [];
-  [[2.85, LIME, 0.045], [3.3, VIOLET, 0.04], [3.75, CYAN, 0.035]].forEach(function(cfg, gi){
-    var ring = new THREE.Mesh(
-      new THREE.TorusGeometry(cfg[0], cfg[2], 10, gyroSeg),
-      new THREE.MeshStandardMaterial({color: cfg[1], emissive: cfg[1], emissiveIntensity: 0.6, roughness: 0.3, metalness: 0.4})
-    );
-    ring.rotation.x = [Math.PI/2.4, Math.PI/1.7, Math.PI/3.2][gi];
-    ring.rotation.y = [0, 0.5, -0.6][gi];
-    gyro.add(ring); gyroRings.push(ring);
-  });
   var gyroCore = new THREE.Mesh(
     new THREE.OctahedronGeometry(0.42),
     new THREE.MeshStandardMaterial({color: 0xfebc2e, emissive: 0xfebc2e, emissiveIntensity: 0.7, roughness: 0.3, metalness: 0.4})
@@ -1696,9 +1730,10 @@ document.getElementById('hireForm').addEventListener('submit', function(e){
   }
   var burstLight = new THREE.PointLight(0xc6ff3a, 0, 26); burstLight.position.set(0, 0, 3.5); scene.add(burstLight);
   var burst = 0, prevT = 0, hudTimer = null;
+  var spinBoost = 0, spinAcc = 0;
   var hudTr = stage.querySelector('.hud.tr');
   function fireBurst(){
-    burst = 1;
+    burst = 1; spinBoost = 1;
     if(hudTr){
       hudTr.textContent = '⚡ HYPER BURST';
       if(hudTimer) clearTimeout(hudTimer);
@@ -1786,6 +1821,20 @@ document.getElementById('hireForm').addEventListener('submit', function(e){
     ty = ((e.clientY - r.top)/r.height - 0.5) * 2;
   });
   stage.addEventListener('mouseleave', function(){ tx = 0; ty = 0; });
+  /* Touch / pen parallax: mousemove never fires for a phone drag, so
+     track pointermove too — a finger moving across the stage tilts the
+     world the same way the mouse does, and a tap also aims the
+     parallax at the tap point before the burst fires. */
+  stage.addEventListener('pointermove', function(e){
+    var r = stage.getBoundingClientRect();
+    tx = ((e.clientX - r.left)/r.width - 0.5) * 2;
+    ty = ((e.clientY - r.top)/r.height - 0.5) * 2;
+  }, {passive: true});
+  stage.addEventListener('pointerdown', function(e){
+    var r = stage.getBoundingClientRect();
+    tx = ((e.clientX - r.left)/r.width - 0.5) * 2;
+    ty = ((e.clientY - r.top)/r.height - 0.5) * 2;
+  }, {passive: true});
   if(window.DeviceOrientationEvent && mobile){
     addEventListener('deviceorientation', function(e){
       if(e.gamma !== null){ tx = e.gamma/28; ty = (e.beta - 45)/28; }
@@ -1804,6 +1853,7 @@ document.getElementById('hireForm').addEventListener('submit', function(e){
     var t = clock.getElapsedTime();
     var dt = Math.min(Math.max(t - prevT, 0), 0.05); prevT = t;
     burst = Math.max(0, burst - dt * 0.65);
+    spinBoost = Math.max(0, spinBoost - dt * 1.3); spinAcc += spinBoost * dt * 7;
     mx2 += (tx - mx2) * 0.045; my2 += (ty - my2) * 0.045;
     world.rotation.y = t * 0.14 + mx2 * 0.55;
     world.rotation.x = Math.sin(t * 0.22) * 0.05 + my2 * 0.32;
@@ -1811,12 +1861,6 @@ document.getElementById('hireForm').addEventListener('submit', function(e){
     heroG.rotation.z = Math.sin(t * 0.5) * 0.04;
     heroG.scale.setScalar(1 + burst * 0.13 + Math.sin(t * 1.8) * 0.015);
     tri.material.emissiveIntensity = 0.3 + Math.sin(t * 2.4) * 0.16 + burst * 0.9;
-    ringA.rotation.z = t * 0.25; ringB.rotation.z = -t * 0.18;
-    /* gyroscope cage: each ring tumbles on its own axis, counter-rotating */
-    gyroRings[0].rotation.x = Math.PI/2.4 + t * 0.24; gyroRings[0].rotation.y = t * 0.19;
-    gyroRings[1].rotation.z = -t * 0.3; gyroRings[1].rotation.x = Math.PI/1.7 + Math.sin(t * 0.4) * 0.12;
-    gyroRings[2].rotation.y = Math.PI/3.2 - t * 0.21; gyroRings[2].rotation.z = t * 0.16;
-    gyro.rotation.z = Math.sin(t * 0.3) * 0.08;
     gyroCore.rotation.x = t * 1.4; gyroCore.rotation.y = t * 1.1;
     gyroCore.position.set(Math.cos(t * 0.9) * 2.9, Math.sin(t * 0.9) * 2.1, 2.9 - Math.abs(Math.sin(t * 0.9)) * 1.4);
     /* Editing-software logo cubes: elliptical orbit around the disc, spinning */
@@ -1825,7 +1869,7 @@ document.getElementById('hireForm').addEventListener('submit', function(e){
       var rx = 3.95 + burst * 1.15, ry = 2.55 + burst * 0.7;
       var depth = (Math.sin(a) + 1) / 2;
       hc.m.position.set(Math.cos(a) * rx, Math.sin(a) * ry + 0.15, 0.9 + Math.sin(a) * 1.0);
-      hc.m.rotation.x = t * hc.spin; hc.m.rotation.y = t * (hc.spin + 0.35);
+      hc.m.rotation.x = t * hc.spin + spinAcc; hc.m.rotation.y = t * (hc.spin + 0.35) + spinAcc * 0.7;
       hc.m.scale.setScalar(0.85 + depth * 0.35 + burst * 0.22);
     });
     /* burst shockwaves expand and fade; burst light flashes and dies */
@@ -1934,83 +1978,263 @@ document.getElementById('hireForm').addEventListener('submit', function(e){
     var cv=document.getElementById('glChar'), label=document.getElementById('charLabel');
     /* --- interactivity: tap bubble, reactions, idle sleep (works for SVG fallback too) --- */
     var bubble=document.getElementById('charBubble'), zzz=document.getElementById('charZzz');
+    var holoFill=document.getElementById('charProgFill'), holoTxt=document.getElementById('charLoadTxt');
     var LINES=['Hi! Main Yash ka edit buddy hoon','Edits \u20B9200 se start \u2014 4K quality!','Showreel dekha? Upar play dabao!','Reels, thumbnails, motion graphics \u2014 sab milta hai!','Hire Me dabao, Yash se baat karo!'];
     var lineIdx=0, bubbleTO=null, lastActiveMs=Date.now(), sleeping=false;
     var jumpQueued=false, celebrateQueued=false, formQueued=false, orbitQueued=false;
     function showBubble(txt,ms){ if(!bubble) return; bubble.textContent=txt; bubble.classList.add('show'); clearTimeout(bubbleTO); bubbleTO=setTimeout(function(){ bubble.classList.remove('show'); }, ms||3500); }
     function wake(){ lastActiveMs=Date.now(); sleeping=false; if(zzz) zzz.classList.remove('show'); }
-    wrap.addEventListener('click',function(){ wake(); jumpQueued=true; showBubble(LINES[lineIdx%LINES.length]); lineIdx++; });
+    function charTap(){ wake(); jumpQueued=true; showBubble(LINES[lineIdx%LINES.length]); lineIdx++;
+      /* If the robot load gave up earlier, a tap retries it. */
+      try{ if(wrap.getAttribute('data-robot')==='error'){ robotTries=0; loadRobot(); } }catch(e){} }
+    wrap.addEventListener('click',charTap);
+    /* Tap-bubble repair: the travel solver sets pointer-events:none on the
+       wrap whenever the character overlaps a button / card / HUD, so taps
+       pass through to the page underneath. Since the character grew in
+       the rebuild it sits in that pass-through state almost everywhere
+       (hero stage edge, mobile CTA dock), so its click never fired and
+       the speech bubble stopped appearing. Catch the tap by position
+       instead: a pointerdown landing on the character's rendered body
+       while it is in pass-through mode runs the same greeting with the
+       same rotating lines. The event is never intercepted or cancelled,
+       so whatever sits underneath still receives its tap as before. */
+    document.addEventListener('pointerdown',function(e){
+      if(wrap.contains(e.target)) return;
+      var pe=''; try{ pe=getComputedStyle(wrap).pointerEvents; }catch(err){}
+      if(pe!=='none') return;
+      var rc=wrap.getBoundingClientRect(); if(!rc||rc.width<10) return;
+      var ix=rc.width*0.14, iy=rc.height*0.16;
+      if(e.clientX>rc.left+ix&&e.clientX<rc.right-ix&&e.clientY>rc.top+iy&&e.clientY<rc.bottom-2) charTap();
+    },{passive:true});
     ['pointerdown','keydown','touchstart'].forEach(function(ev){ document.addEventListener(ev,wake,{passive:true}); });
     addEventListener('scroll',wake,{passive:true});
     var rvEl=document.getElementById('reelVideo'); if(rvEl) rvEl.addEventListener('play',function(){ celebrateQueued=true; wake(); });
     var hfEl=document.getElementById('hireForm'); if(hfEl) hfEl.addEventListener('submit',function(){ formQueued=true; showBubble('Message ready! Email app me Send dabao',3600); });
     document.addEventListener('orbitpick',function(){ orbitQueued=true; wake(); });
     var r=mkRenderer(cv);
-    if(!r){ wrap.classList.add('nogl');
-      /* No WebGL context (common on phones under memory pressure): the
-         SVG fallback must still sit visible in the bottom corner and
-         stay tappable — without this dock the character froze at the
-         top-left of the page, which is the "not working on mobile"
-         report. The tap/bubble listeners above were attached before
-         this return, and the fallback bobs via CSS (charBob). */
-      (function dockFallback(){ var w=wrap.clientWidth,h=wrap.clientHeight; wrap.style.transform='translate('+(innerWidth-6-w*0.94).toFixed(1)+'px,'+(innerHeight-h-8).toFixed(1)+'px) scale(0.88)'; })();
-      addEventListener('resize',function(){ var w=wrap.clientWidth,h=wrap.clientHeight; wrap.style.transform='translate('+(innerWidth-6-w*0.94).toFixed(1)+'px,'+(innerHeight-h-8).toFixed(1)+'px) scale(0.88)'; });
+    if(!r){ /* No WebGL context (common on phones under memory pressure):
+         never let the companion go invisible — dock its hologram form
+         at the corner instead. Tap reactions were wired above and the
+         bubble still works; only the live 3D body is unavailable. */
+      wrap.classList.add('nogl','staticdock');
+      if(holoTxt) holoTxt.textContent='EDIT BUDDY \u00B7 HOLO MODE';
       return; }
     var scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(40,wrap.clientWidth/Math.max(wrap.clientHeight,1),0.1,100); cam.position.set(0,0.5,8.2); cam.lookAt(0,0.1,0);
     lights(scene);
-    var SEG=SMALL?16:24;
+    var SEG=SMALL?20:28;
     function M(c,e,ei){ return new THREE.MeshStandardMaterial({color:c,emissive:e||c,emissiveIntensity:(ei==null?0.06:ei),roughness:0.45,metalness:0.25}); }
     var skin=M(0xffcf9e,0xffcf9e,0.02), hoodie=M(0xc6ff3a,0xc6ff3a,0.12), hoodieD=M(0x9ed42e,0x9ed42e,0.08), capM=M(0x8b5cf6,0x8b5cf6,0.18), darkM=M(0x23233a,0x23233a,0.05), cyanM=M(0x3ae0ff,0x3ae0ff,0.4), pinkM=M(0xff4d7e,0xff4d7e,0.25), goldM=M(0xfebc2e,0xfebc2e,0.35), whiteM=M(0xf4f4ec,0xf4f4ec,0.05);
     var charG=new THREE.Group(); scene.add(charG);
-    // floating glow base
+    // floating glow base — kept as the robot's hover platform
     var base=new THREE.Mesh(new THREE.TorusGeometry(0.95,0.09,10,32),cyanM); base.rotation.x=Math.PI/2; base.position.y=-1.72; charG.add(base);
     var baseDisc=new THREE.Mesh(new THREE.CylinderGeometry(0.8,0.95,0.16,24),darkM); baseDisc.position.y=-1.78; charG.add(baseDisc);
-    // legs
-    function leg(side){ var g=new THREE.Group(); g.position.set(side*0.34,-0.78,0); var l=new THREE.Mesh(new THREE.BoxGeometry(0.34,0.72,0.38),darkM); l.position.y=-0.34; g.add(l); var shoe=new THREE.Mesh(new THREE.BoxGeometry(0.4,0.2,0.62),pinkM); shoe.position.set(0,-0.74,0.1); g.add(shoe); charG.add(g); return g; }
-    var legL=leg(-1), legR=leg(1);
-    // body / hoodie
-    var body=new THREE.Mesh(new THREE.BoxGeometry(1.42,1.2,0.9),hoodie); body.position.y=-0.12; charG.add(body);
-    var pocket=new THREE.Mesh(new THREE.BoxGeometry(0.8,0.4,0.06),hoodieD); pocket.position.set(0,-0.38,0.47); charG.add(pocket);
-    var zip=new THREE.Mesh(new THREE.BoxGeometry(0.07,1.1,0.05),darkM); zip.position.set(0,-0.1,0.47); charG.add(zip);
-    // head group
-    var headG=new THREE.Group(); headG.position.y=0.98; charG.add(headG);
-    var head=new THREE.Mesh(new THREE.SphereGeometry(0.74,SEG,SEG),skin); headG.add(head);
-    var eyeW=M(0xffffff,0xffffff,0.1);
-    function eye(side){ var g=new THREE.Group(); g.position.set(side*0.27,0.08,0.62); var w=new THREE.Mesh(new THREE.SphereGeometry(0.13,12,12),eyeW); g.add(w); var pup=new THREE.Mesh(new THREE.SphereGeometry(0.065,10,10),new THREE.MeshBasicMaterial({color:0x101018})); pup.position.z=0.08; g.add(pup); headG.add(g); return g; }
-    var eyeL=eye(-1), eyeR=eye(1);
-    [-1,1].forEach(function(sd){ var cheek=new THREE.Mesh(new THREE.SphereGeometry(0.11,10,10),pinkM); cheek.scale.set(1,0.6,0.35); cheek.position.set(sd*0.44,-0.16,0.6); headG.add(cheek); });
-    var smile=new THREE.Mesh(new THREE.TorusGeometry(0.2,0.035,8,20,Math.PI),new THREE.MeshBasicMaterial({color:0x40260f})); smile.position.set(0,-0.2,0.66); smile.rotation.z=Math.PI; headG.add(smile);
-    // backwards cap: dome + strap at front + brim sticking out the BACK-left so it reads on screen
-    var capG=new THREE.Group(); capG.position.y=0.3; capG.rotation.z=0.1; headG.add(capG);
-    var dome=new THREE.Mesh(new THREE.SphereGeometry(0.77,SEG,Math.max(SEG-6,10),0,Math.PI*2,0,Math.PI*0.52),capM); capG.add(dome);
-    var strap=new THREE.Mesh(new THREE.BoxGeometry(0.62,0.13,0.06),darkM); strap.position.set(0,0.1,0.72); capG.add(strap);
-    var brim=new THREE.Mesh(new THREE.BoxGeometry(0.66,0.07,0.55),capM); brim.position.set(-0.55,0.06,-0.62); brim.rotation.z=0.22; capG.add(brim);
-    var capBtn=new THREE.Mesh(new THREE.SphereGeometry(0.09,10,10),goldM); capBtn.position.y=0.76; capG.add(capBtn);
-    // headphones: band + ear cups + mic
-    var band=new THREE.Mesh(new THREE.TorusGeometry(0.8,0.085,10,28,Math.PI),darkM); band.position.y=0.12; headG.add(band);
-    function cup(side){ var g=new THREE.Group(); g.position.set(side*0.76,0,0); var c=new THREE.Mesh(new THREE.CylinderGeometry(0.27,0.27,0.2,18),darkM); c.rotation.z=Math.PI/2; g.add(c); var ring=new THREE.Mesh(new THREE.TorusGeometry(0.2,0.045,8,20),cyanM); ring.rotation.y=Math.PI/2; ring.position.x=side*0.11; g.add(ring); headG.add(g); return g; }
-    cup(-1); cup(1);
-    var mic=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.03,0.5,8),darkM); mic.position.set(0.62,-0.32,0.42); mic.rotation.z=0.9; mic.rotation.x=0.5; headG.add(mic);
-    var micTip=new THREE.Mesh(new THREE.SphereGeometry(0.06,10,10),pinkM); micTip.position.set(0.42,-0.44,0.55); headG.add(micTip);
-    // arms (shoulder pivots)
-    function arm(side){ var g=new THREE.Group(); g.position.set(side*0.82,0.32,0); var a=new THREE.Mesh(new THREE.BoxGeometry(0.3,0.92,0.3),hoodieD); a.position.y=-0.42; g.add(a); var hand=new THREE.Mesh(new THREE.SphereGeometry(0.17,12,12),skin); hand.position.y=-0.9; g.add(hand); charG.add(g); g.userData.hand=hand; return g; }
-    var armL=arm(-1), armR=arm(1);
-    // props
-    function attach(parent,x,y,z){ var g=new THREE.Group(); g.position.set(x,y,z); parent.add(g); return g; }
-    var discProp=attach(armL,0,-1.05,0.18);
-    var dBody=new THREE.Mesh(new THREE.CylinderGeometry(0.42,0.42,0.1,24),darkM); dBody.rotation.x=Math.PI/2; discProp.add(dBody);
-    var dRimM=M(0xc6ff3a,0xc6ff3a,0.6); var dRim=new THREE.Mesh(new THREE.TorusGeometry(0.42,0.05,8,28),dRimM); discProp.add(dRim);
-    var dSh=new THREE.Shape(); dSh.moveTo(-0.13,-0.18); dSh.lineTo(-0.13,0.18); dSh.lineTo(0.22,0); dSh.closePath();
-    var dTri=new THREE.Mesh(new THREE.ExtrudeGeometry(dSh,{depth:0.07,bevelEnabled:false}),M(0xc6ff3a,0xc6ff3a,0.5)); dTri.position.z=0.05; discProp.add(dTri);
-    var clapProp=attach(armR,0,-1.05,0.15); var clapB=new THREE.Mesh(new THREE.BoxGeometry(0.62,0.46,0.07),darkM); clapProp.add(clapB); var clapT=new THREE.Mesh(new THREE.BoxGeometry(0.62,0.13,0.08),goldM); clapT.position.y=0.3; clapProp.add(clapT); clapProp.visible=false;
-    var coinProp=attach(armR,0,-1.08,0.15);
-    var coinC=document.createElement('canvas'); coinC.width=coinC.height=128; var cg=coinC.getContext('2d'); cg.fillStyle='#febc2e'; cg.beginPath(); cg.arc(64,64,60,0,6.29); cg.fill(); cg.strokeStyle='#a86e00'; cg.lineWidth=6; cg.stroke(); cg.fillStyle='#7a4d00'; cg.font='900 62px Arial'; cg.textAlign='center'; cg.textBaseline='middle'; cg.fillText('\u20B9',64,68);
-    var coinTex=new THREE.CanvasTexture(coinC);
-    var coin=new THREE.Mesh(new THREE.CylinderGeometry(0.34,0.34,0.09,24),new THREE.MeshStandardMaterial({map:coinTex,roughness:0.35,metalness:0.5,emissive:0x664400,emissiveIntensity:0.3})); coin.rotation.x=Math.PI/2; coinProp.add(coin); coinProp.visible=false;
-    var envProp=attach(armR,0,-1.05,0.15); var envB=new THREE.Mesh(new THREE.BoxGeometry(0.66,0.44,0.06),whiteM); envProp.add(envB); var envF=new THREE.Mesh(new THREE.BoxGeometry(0.66,0.24,0.07),cyanM); envF.position.y=0.12; envProp.add(envF); envProp.visible=false;
+    /* ===== GRAB3D ROBOT (CC0 1.0, grab3d.com/models/sci-fi/robot) =====
+       The old primitive build-it-from-capsules character is replaced by
+       Yash's own supplied robot model (assets/robot.glb — his uploaded
+       robot: no decimation, no texture recompression, no simplification
+       of any kind, exactly as he insisted — quality kam nahi honi
+       chahiye. ONE baked pose fix, done on the file itself at his
+       request: both wrists are rotated 90° so the palms face INWARD
+       beside the thighs, thumbs forward, fingers down — the original
+       file had palms/thumbs facing outward, and a crossed-arms pose
+       was tried first but is not cleanly possible on this unrigged
+       single mesh (fused elbow shells; forearms would shear and clip
+       the chest), so the straight standing pose is kept. Only wrist-
+       zone vertices moved; indices, UVs and all three textures are
+       byte-identical to his original file.) The earlier failure
+       was the single 28 MB fetch dying (ERR_FAILED) under the page's
+       other heavy media, which is a LOADING problem, not a quality
+       problem — so the loader below fetches the file in 4 MB ranged
+       slices with per-slice retries and reassembles the exact original
+       bytes in memory before parsing. The model is a single static mesh with no rig,
+       so nothing below fakes limb animation: the travel solver, float/bob,
+       scroll lean, tap jump and celebrate spin all move charG as a whole,
+       exactly as they did before. The pose system still references limb
+       and prop handles (armL, headG, discProp...), so those handles stay
+       as permanently-hidden empty groups — the pose/label/prop switching
+       code runs unchanged and simply has nothing extra to show, while the
+       section labels, speech bubble lines and tap reactions are identical. */
+    function stubG(){ var g=new THREE.Group(); g.visible=false; charG.add(g); return g; }
+    var legL=stubG(), legR=stubG(), armL=stubG(), armR=stubG(), headG=stubG();
+    var eyeL=stubG(), eyeR=stubG();
+    eyeL.add(new THREE.Object3D()); eyeL.add(new THREE.Object3D());
+    eyeR.add(new THREE.Object3D()); eyeR.add(new THREE.Object3D());
+    var discProp=stubG(), clapProp=stubG(), coinProp=stubG(), envProp=stubG();
+    var clapT=new THREE.Object3D(); clapProp.add(clapT);
+    var dRimM=M(0xc6ff3a,0xc6ff3a,0.6);
     var orb1=new THREE.Mesh(new THREE.SphereGeometry(0.16,14,14),cyanM); scene.add(orb1);
     var orb2=new THREE.Mesh(new THREE.SphereGeometry(0.16,14,14),pinkM); scene.add(orb2);
     orb1.visible=orb2.visible=false;
+    /* Studio environment for the robot's glossy PBR shell: a small canvas
+       equirect (dark room + bright softbox strips + lime/cyan accents in
+       the site palette) so the white/bronze metal reflects the page's own
+       colours instead of rendering black without an env map. */
+    (function robotEnv(){
+      var c=document.createElement('canvas'); c.width=1024; c.height=512; var g=c.getContext('2d');
+      var grd=g.createLinearGradient(0,0,0,512); grd.addColorStop(0,'#434a66'); grd.addColorStop(0.45,'#15151f'); grd.addColorStop(1,'#050508'); g.fillStyle=grd; g.fillRect(0,0,1024,512);
+      g.fillStyle='rgba(255,255,255,0.95)'; g.fillRect(90,36,150,200); g.fillRect(430,22,175,220); g.fillRect(790,36,150,200);
+      g.fillStyle='rgba(198,255,58,0.55)'; g.fillRect(300,58,58,150);
+      g.fillStyle='rgba(58,224,255,0.5)'; g.fillRect(664,58,58,150);
+      g.fillStyle='rgba(139,92,246,0.4)'; g.fillRect(950,80,44,120);
+      var tex=new THREE.CanvasTexture(c); tex.mapping=THREE.EquirectangularReflectionMapping; tex.colorSpace=THREE.SRGBColorSpace; scene.environment=tex;
+    })();
+    r.toneMapping=THREE.ACESFilmicToneMapping; r.toneMappingExposure=1.12;
+    /* GLB load: starts immediately (the fetch is async, so the page is
+       never blocked). The old cartoon fallback is GONE — Yash asked for
+       his robot only — so until the robot is parsed and ready the
+       companion shows just its glowing hover base travelling the page,
+       then the robot fades in on it.
+       LOADING FIX (the 28 MB lesson): a single fetch of the full file
+       died with ERR_FAILED while the page's many videos fought for the
+       connection, so the robot loads in 4 MB ranged slices fetched IN
+       PARALLEL — each slice retried up to 3 times — reassembled in
+       memory into the exact original bytes (verified against the GLB
+       header's declared length) before parsing. If the server ignores
+       Range and answers 200, that body IS the whole file and is used
+       as-is. Retries alternate with a plain whole-file fetch (some
+       hosts mangle Range responses), up to 6 attempts. While loading,
+       a hologram placeholder with a live progress % stands in the
+       companion so it is never invisible. Load state is mirrored to
+       data-robot on <html> and the wrap for verification.
+       The parser is a compact GLB reader for this file's known layout
+       (one mesh, one interleaved primitive, three embedded JPEG
+       textures) built only on THREE core — the bundled three.min.js
+       ships no GLTFLoader. */
+    var robotG=new THREE.Group(); charG.add(robotG);
+    var robotStarted=false, robotReady=false, robotTries=0;
+    var ROBOT_URL='assets/robot.glb', ROBOT_CHUNK=4*1024*1024;
+    function robotState(s){ try{ document.documentElement.setAttribute('data-robot',s); wrap.setAttribute('data-robot',s); }catch(e){} }
+    function fetchRange(start,end){
+      return fetch(ROBOT_URL,{headers:{'Range':'bytes='+start+'-'+end}}).then(function(res){
+        if(res.status===200) return res.arrayBuffer().then(function(b){ return {whole:b}; });
+        if(res.status!==206) throw new Error('robot http '+res.status);
+        var cr=res.headers.get('Content-Range')||'', total=parseInt((cr.split('/')[1]||''),10);
+        return res.arrayBuffer().then(function(b){ if(!b.byteLength) throw new Error('robot: empty slice'); return {chunk:b,total:total}; });
+      });
+    }
+    function fetchRangeRetry(start,end){
+      var attempt=0;
+      function go(){ return fetchRange(start,end).catch(function(err){ attempt++; if(attempt>3) throw err; return new Promise(function(res){ setTimeout(res,800*attempt); }).then(go); }); }
+      return go();
+    }
+    function robotProgress(f){ if(robotReady) return; var pc=Math.max(0,Math.min(100,Math.round(f*100))); if(holoFill) holoFill.style.width=pc+'%'; if(holoTxt) holoTxt.textContent='SUMMONING ROBOT \u00B7 '+pc+'%'; }
+    /* PARALLEL slices: the old loader fetched the seven 4 MB slices one
+       after another, so on a phone connection the robot took ~28 s to
+       appear and read as "invisible". All slices now download at once
+       and are assembled in order; progress feeds the hologram pill. */
+    function fetchRobotBuffer(){
+      return fetchRangeRetry(0,ROBOT_CHUNK-1).then(function(first){
+        if(first.whole){ robotProgress(1); return first.whole; }
+        var total=first.total;
+        if(!total||isNaN(total)) throw new Error('robot: no Content-Range total');
+        var n=Math.ceil(total/ROBOT_CHUNK), parts=new Array(n), got=0, wholeBuf=null;
+        parts[0]=new Uint8Array(first.chunk); got+=first.chunk.byteLength; robotProgress(got/total);
+        var jobs=[];
+        for(var i=1;i<n;i++){ (function(idx){
+          var s=idx*ROBOT_CHUNK, e=Math.min(s+ROBOT_CHUNK,total)-1;
+          jobs.push(fetchRangeRetry(s,e).then(function(r){
+            if(r.whole){ if(r.whole.byteLength===total){ wholeBuf=r.whole; robotProgress(1); } else throw new Error('robot: bad whole slice'); return; }
+            parts[idx]=new Uint8Array(r.chunk); got+=r.chunk.byteLength; robotProgress(got/total);
+          }));
+        })(i); }
+        return Promise.all(jobs).then(function(){
+          if(wholeBuf) return wholeBuf;
+          var out=new Uint8Array(total), off=0;
+          for(var i=0;i<n;i++){ if(!parts[i]) throw new Error('robot: missing slice'); out.set(parts[i],off); off+=parts[i].byteLength; }
+          if(off!==total) throw new Error('robot: short assembly');
+          return out.buffer;
+        });
+      });
+    }
+    /* Fallback strategy: one plain whole-file fetch. Some hosts/proxies
+       mangle Range responses (a 200 where a 206 belongs, a stripped
+       Content-Range) — the ranged loader can never succeed there, so
+       retries alternate between the two strategies instead of looping
+       on the broken one forever. */
+    function fetchRobotPlain(){
+      return fetch(ROBOT_URL).then(function(res){
+        if(!res.ok) throw new Error('robot http '+res.status);
+        return res.arrayBuffer();
+      }).then(function(b){ robotProgress(1); return b; });
+    }
+    function loadRobot(){
+      if(robotStarted||robotReady) return; robotStarted=true; robotState('loading'); robotProgress(0);
+      var getBuf=(robotTries%2===1)?fetchRobotPlain():fetchRobotBuffer();
+      getBuf.then(function(buf){
+        if(buf.byteLength<20) throw new Error('robot: file too small');
+        var hdr=new DataView(buf);
+        if(hdr.getUint32(8,true)!==buf.byteLength) throw new Error('robot: truncated ('+buf.byteLength+' of '+hdr.getUint32(8,true)+')');
+        var dv=new DataView(buf);
+        if(dv.getUint32(0,true)!==0x46546C67) throw new Error('robot: not a GLB');
+        var jLen=dv.getUint32(12,true);
+        var json=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,20,jLen)));
+        var binOff=20+jLen+8;
+        function bvSlice(bvIdx){ var b=json.bufferViews[bvIdx]; var o=binOff+(b.byteOffset||0); return {off:o,len:b.byteLength,stride:b.byteStride||0}; }
+        function makeTex(texIdx,srgb){
+          var t=json.textures[texIdx], img=json.images[t.source], s=bvSlice(img.bufferView);
+          var blob=new Blob([new Uint8Array(buf,s.off,s.len)],{type:img.mimeType||'image/jpeg'});
+          var url=URL.createObjectURL(blob);
+          var tex=new THREE.TextureLoader().load(url,function(){ try{ URL.revokeObjectURL(url); }catch(e){} });
+          tex.flipY=false; tex.wrapS=tex.wrapT=THREE.RepeatWrapping; tex.anisotropy=4;
+          if(srgb) tex.colorSpace=THREE.SRGBColorSpace;
+          return tex;
+        }
+        var prim=json.meshes[0].primitives[0];
+        var posAcc=json.accessors[prim.attributes.POSITION];
+        var vs=bvSlice(posAcc.bufferView);
+        var inter=new THREE.InterleavedBuffer(new Float32Array(buf,vs.off,vs.len/4),(vs.stride||32)/4);
+        var geo=new THREE.BufferGeometry();
+        function setAttr(name,key){ var acc=json.accessors[prim.attributes[key]]; if(!acc) return; var n=acc.type==='VEC3'?3:(acc.type==='VEC2'?2:1); geo.setAttribute(name,new THREE.InterleavedBufferAttribute(inter,n,(acc.byteOffset||0)/4)); }
+        setAttr('position','POSITION'); setAttr('normal','NORMAL'); setAttr('uv','TEXCOORD_0');
+        var idxAcc=json.accessors[prim.indices], is=bvSlice(idxAcc.bufferView);
+        /* 436,624 vertices / 2,400,000 indices: indices MUST be read as
+           32-bit (componentType 5125). A 16-bit read truncates the index
+           stream and slices the model apart — the exact 'half-cut robot'
+           bug. Keep the type honest from the accessor, defaulting to
+           Uint32 for this file. */
+        if(idxAcc.componentType===5123) geo.setIndex(new THREE.BufferAttribute(new Uint16Array(buf,is.off,idxAcc.count),1));
+        else geo.setIndex(new THREE.BufferAttribute(new Uint32Array(buf,is.off,idxAcc.count),1));
+        /* Frustum-culling guard: an interleaved-attribute geometry whose
+           bounding sphere is mis-measured can be culled in slices as the
+           companion travels. Pin a correct sphere (model space: centred
+           at mid-height, radius covering the full 1.5 m body) and never
+           cull this mesh. */
+        geo.boundingSphere=new THREE.Sphere(new THREE.Vector3(0,0.75,0),1.15);
+        var matDef=json.materials[prim.material||0]||{}, pbr=matDef.pbrMetallicRoughness||{};
+        /* DoubleSide forced: the GLB declares doubleSided, and with a
+           hand-rolled parser any winding/culling mismatch shows up as
+           faces vanishing from one side — render both, always. */
+        var std=new THREE.MeshStandardMaterial({metalness:(pbr.metallicFactor==null?1:pbr.metallicFactor),roughness:(pbr.roughnessFactor==null?1:pbr.roughnessFactor),envMapIntensity:1.15,side:THREE.DoubleSide});
+        if(pbr.baseColorTexture) std.map=makeTex(pbr.baseColorTexture.index,true);
+        if(matDef.normalTexture) std.normalMap=makeTex(matDef.normalTexture.index,false);
+        if(pbr.metallicRoughnessTexture){ var mrt=makeTex(pbr.metallicRoughnessTexture.index,false); std.metalnessMap=mrt; std.roughnessMap=mrt; }
+        var mesh=new THREE.Mesh(geo,std);
+        /* Model space: 1.077 wide x 1.500 tall x 0.375 deep, origin at the
+           floor centre, front facing +Z (toward the camera). Scale it to
+           the stage the old character occupied and rest its feet on the
+           hover base. */
+        var S=2.25; mesh.scale.set(S,S,S); mesh.position.y=-1.70;
+        mesh.frustumCulled=false;
+        robotG.add(mesh); robotReady=true; wrap.classList.remove('nogl'); wrap.classList.add('ready');
+        if(holoTxt) holoTxt.textContent='ROBOT READY';
+        robotState('ready'); try{ window.__robotReady=true; }catch(e){}
+      }).catch(function(){ /* retry the whole load, alternating ranged and
+           plain strategies; the hologram placeholder stays visible the
+           whole time, so the companion never reads as invisible */
+        robotStarted=false; robotTries++; robotState('retry-'+robotTries);
+        if(robotTries<=6) setTimeout(loadRobot, 1500*Math.min(robotTries,3)); else { robotState('error'); if(holoTxt) holoTxt.textContent='ROBOT \u00B7 TAP TO RETRY'; }
+      });
+    }
+    /* Start the download only once the page's own load event has fired
+       (3.5 s fallback if some asset holds it up): the 28 MB stream and
+       the model's first heavy render then never compete with first
+       paint, so the page itself stays fast — the hologram placeholder
+       is the companion's visible form until the robot materialises. */
+    var robotKick=false;
+    function kickRobot(){ if(robotKick) return; robotKick=true; loadRobot(); setTimeout(loadRobot,6000); /* safety re-kick if the first attempt stalled (guarded by robotStarted/robotReady) */ }
+    if(document.readyState==='complete') kickRobot();
+    else addEventListener('load',kickRobot);
+    setTimeout(kickRobot,3500);
     // sections, anchors, poses
     var SECTIONS=[['top','R','SAYS HELLO'],['about','L','THUMBS UP'],['services','R','JUGGLING SKILLS'],['work','L','PRESS PLAY'],['thumbnails','R','THUMBNAIL FAN'],['career','L','ON SET'],['stack','R','TOOL ORBIT FAN'],['pricing','L','FROM \u20B9200'],['contact','R','SAY HELLO ANYTIME']];
     var POSES={
@@ -2034,7 +2258,7 @@ document.getElementById('hireForm').addEventListener('submit', function(e){
     var posS=1, prefCand='base';
     var mouseX=0, mouseY=0; addEventListener('pointermove',function(e){ mouseX=(e.clientX/innerWidth-0.5)*2; mouseY=(e.clientY/innerHeight-0.5)*2; },{passive:true});
     var hidden=false; document.addEventListener('visibilitychange',function(){ hidden=document.hidden; });
-    function setProps(list){ discProp.visible=list.indexOf('disc')>=0; clapProp.visible=list.indexOf('clap')>=0; coinProp.visible=list.indexOf('coin')>=0; envProp.visible=list.indexOf('env')>=0; orb1.visible=orb2.visible=list.indexOf('orbs')>=0; }
+    function setProps(list){ discProp.visible=false; /* play-disc removed — never shown again, even in the old 'disc' poses */ clapProp.visible=list.indexOf('clap')>=0; coinProp.visible=list.indexOf('coin')>=0; envProp.visible=list.indexOf('env')>=0; orb1.visible=orb2.visible=list.indexOf('orbs')>=0; }
     /* EXCLUSION ZONES: pills, stage captions, CTA buttons, stat chips, nav — the
        character's rendered box (head + name tag included) must never intersect these. */
     var exclEls=[];
@@ -2048,6 +2272,7 @@ document.getElementById('hireForm').addEventListener('submit', function(e){
     addEventListener('scroll',function(){ rectsDirty=true; },{passive:true});
     addEventListener('resize',function(){ rectsDirty=true; });
     var cl=new THREE.Clock();
+    var renderTick=0, renderEvery=2;
     (function anim(){
       requestAnimationFrame(anim); if(hidden) return;
       var t=cl.getElapsedTime();
@@ -2173,12 +2398,13 @@ document.getElementById('hireForm').addEventListener('submit', function(e){
       if(curPose==='top'||curPose==='contact'){ armR.rotation.z+=Math.sin(t*6)*0.38; }
       if(t-jumpAt<0.75){ armR.rotation.z+=Math.sin(t*22)*0.42; }
       if(curPose==='about'){ headG.rotation.x+=Math.abs(Math.sin(t*2.6))*0.16; }
-      if(curPose==='services'){ discProp.visible=false; var wp=new THREE.Vector3(); armL.getWorldPosition(wp);
-        orb1.position.set(charG.position.x-0.7,1.15+Math.abs(Math.sin(t*3.4))*0.55,charG.position.z+0.5);
-        orb2.position.set(charG.position.x+0.7,1.15+Math.abs(Math.cos(t*3.4))*0.55,charG.position.z+0.5);
-        // orbs live in scene space relative to camera view of the fixed character: convert by placing them as children offsets instead
-        orb1.position.set(-0.75,1.3+Math.abs(Math.sin(t*3.4))*0.5,0.6); orb2.position.set(0.75,1.3+Math.abs(Math.cos(t*3.4))*0.5,0.6);
+      if(curPose==='services'){ discProp.visible=false;
+        /* Juggling orbs ride as children of the character group (fixed
+           offsets) — an earlier version first computed scene-space
+           positions from getWorldPosition every frame and then overwrote
+           them, which churned garbage and made the orbs jitter. */
         if(orb1.parent!==charG){ charG.add(orb1); charG.add(orb2); }
+        orb1.position.set(-0.75,1.3+Math.abs(Math.sin(t*3.4))*0.5,0.6); orb2.position.set(0.75,1.3+Math.abs(Math.cos(t*3.4))*0.5,0.6);
       }
       if(curPose==='work'){ var ps=1+ (Math.sin(t*4)*0.5+0.5)*0.3; discProp.scale.set(ps,ps,ps); dRimM.emissiveIntensity=0.6+Math.sin(t*4)*0.4; } else { discProp.scale.set(1,1,1); }
       if(curPose==='stack'){ discProp.rotation.z=t*2.2; dRimM.emissiveIntensity=1.1; } else if(curPose!=='work'){ discProp.rotation.z+=0.02; }
@@ -2187,36 +2413,113 @@ document.getElementById('hireForm').addEventListener('submit', function(e){
       var blink=sleeping?0.3:((Math.sin(t*0.85)>0.965)?0.12:1); eyeL.scale.y=blink; eyeR.scale.y=blink;
       eyeL.children[1].position.x=mouseX*0.03; eyeR.children[1].position.x=mouseX*0.03;
       eyeL.children[1].position.y=-mouseY*0.035; eyeR.children[1].position.y=-mouseY*0.035;
-      r.render(scene,cam);
+      /* Draw at ~30 fps, adapting downward if a draw runs long: the
+         robot is a 436k-vertex model, and capping its draw rate keeps
+         weak GPUs (and software renderers) from drowning in queued
+         frames, while the travel, bob and pose maths above still run
+         every frame, so the motion stays exactly as smooth. */
+      if((renderTick++%renderEvery)===0){ var rt0=performance.now(); r.render(scene,cam); var rt1=performance.now()-rt0; renderEvery=rt1>110?6:(rt1>45?3:2); }
     })();
     setProps(POSES.top.props);
   })();
 
-  /* ---- 2) ABOUT FILM REEL ---- */
+  /* ---- 2) ABOUT GLASS EDIT DECK (premium Liquid Glass live render) ----
+     Replaces the basic film reel Yash called too plain: a clearcoat
+     glass play disc with a glowing lime rim and slow-turning cyan
+     notches, expanding pulse rings, six editing-tool badges orbiting
+     the disc gondola-style on an ellipse, an animated editing timeline
+     along the bottom whose clips light up as the playhead sweeps past,
+     floating keyframe diamonds and sparkle dust — all lit by a softbox
+     environment so the glass reads glossy, in the HYPER lime / cyan /
+     violet palette. Loops continuously, pointer parallax, cheap on
+     phones (fewer particles / diamonds when SMALL). */
   (function(){
     var cv=document.getElementById('glReel'); if(!cv) return;
     var r=mkRenderer(cv); if(!r) return; var vis=visTracker(cv.parentElement);
-    var scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(44,2,0.1,100); cam.position.set(0,0.6,7.5);
+    var scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(44,2,0.1,100); cam.position.set(0,0.35,7.6);
     lights(scene);
-    var reel=new THREE.Group(); reel.position.x=-1.6; scene.add(reel);
-    var disc=new THREE.Mesh(new THREE.CylinderGeometry(1.55,1.55,0.28,40),stdMat(0x2a2a44)); disc.rotation.x=Math.PI/2; reel.add(disc);
-    var rim=new THREE.Mesh(new THREE.TorusGeometry(1.55,0.09,12,48),stdMat(LIME,LIME)); reel.add(rim);
-    var hub=new THREE.Mesh(new THREE.CylinderGeometry(0.34,0.34,0.42,20),stdMat(GOLD,GOLD)); hub.rotation.x=Math.PI/2; reel.add(hub);
-    for(var i=0;i<6;i++){ var a=i/6*Math.PI*2;
-      var hole=new THREE.Mesh(new THREE.CylinderGeometry(0.3,0.3,0.34,16),new THREE.MeshBasicMaterial({color:0x07070d})); hole.rotation.x=Math.PI/2; hole.position.set(Math.cos(a)*0.92,Math.sin(a)*0.92,0); reel.add(hole);
-      var spoke=new THREE.Mesh(new THREE.BoxGeometry(0.16,1.0,0.32),stdMat(CYAN,CYAN)); spoke.position.set(Math.cos(a+0.5)*0.6,Math.sin(a+0.5)*0.6,0); spoke.rotation.z=a+0.5-Math.PI/2; reel.add(spoke);
+    r.toneMapping=THREE.ACESFilmicToneMapping; r.toneMappingExposure=1.1;
+    (function deckEnv(){
+      var c=document.createElement('canvas'); c.width=1024; c.height=512; var g=c.getContext('2d');
+      var grd=g.createLinearGradient(0,0,0,512); grd.addColorStop(0,'#3d435e'); grd.addColorStop(0.5,'#14141f'); grd.addColorStop(1,'#06060a'); g.fillStyle=grd; g.fillRect(0,0,1024,512);
+      g.fillStyle='rgba(255,255,255,0.95)'; g.fillRect(120,40,170,210); g.fillRect(470,26,190,230); g.fillRect(800,40,170,210);
+      g.fillStyle='rgba(198,255,58,0.5)'; g.fillRect(330,60,54,150);
+      g.fillStyle='rgba(58,224,255,0.45)'; g.fillRect(690,60,54,150);
+      var tex=new THREE.CanvasTexture(c); tex.mapping=THREE.EquirectangularReflectionMapping; tex.colorSpace=THREE.SRGBColorSpace; scene.environment=tex;
+    })();
+    function glassMat(color,op){ return new THREE.MeshPhysicalMaterial({color:color,metalness:0,roughness:0.08,transparent:true,opacity:op,clearcoat:1,clearcoatRoughness:0.15,envMapIntensity:1.5}); }
+    var deck=new THREE.Group(); scene.add(deck);
+    // violet glass halo behind the main disc
+    var halo=new THREE.Mesh(new THREE.CylinderGeometry(1.52,1.52,0.1,48),glassMat(0x8b5cf6,0.16)); halo.rotation.x=Math.PI/2; halo.position.set(0,0.32,-0.42); deck.add(halo);
+    // main glass play disc: clearcoat disc + lime rim + play triangle
+    var discG=new THREE.Group(); discG.position.set(0,0.32,0); deck.add(discG);
+    var gdisc=new THREE.Mesh(new THREE.CylinderGeometry(1.12,1.12,0.16,48),glassMat(0x23233c,0.42)); gdisc.rotation.x=Math.PI/2; discG.add(gdisc);
+    var rim=new THREE.Mesh(new THREE.TorusGeometry(1.12,0.055,12,64),new THREE.MeshStandardMaterial({color:LIME,emissive:LIME,emissiveIntensity:0.85,roughness:0.3,metalness:0.2})); discG.add(rim);
+    for(var ni=0;ni<3;ni++){ var na=ni/3*Math.PI*2; var notch=new THREE.Mesh(new THREE.BoxGeometry(0.1,0.2,0.1),new THREE.MeshStandardMaterial({color:CYAN,emissive:CYAN,emissiveIntensity:0.7,roughness:0.3})); notch.position.set(Math.cos(na)*1.12,Math.sin(na)*1.12,0); notch.rotation.z=na; discG.add(notch); }
+    var triShape=new THREE.Shape(); triShape.moveTo(-0.3,-0.4); triShape.lineTo(-0.3,0.4); triShape.lineTo(0.48,0); triShape.closePath();
+    var tri=new THREE.Mesh(new THREE.ExtrudeGeometry(triShape,{depth:0.12,bevelEnabled:false}),new THREE.MeshStandardMaterial({color:LIME,emissive:LIME,emissiveIntensity:0.55,roughness:0.35,metalness:0.2})); tri.position.z=0.1; deck.add(tri); tri.position.x=0; tri.position.y=0.32;
+    // expanding pulse rings
+    var pulses=[];
+    for(var pi=0;pi<3;pi++){ var pm=new THREE.Mesh(new THREE.RingGeometry(1.2,1.3,56),new THREE.MeshBasicMaterial({color:pi%2?CYAN:LIME,transparent:true,opacity:0.32,side:THREE.DoubleSide})); pm.position.set(0,0.32,0.02); deck.add(pm); pulses.push(pm); }
+    // orbiting tool badges (gondola style: badges stay upright)
+    function badgeTex(k,name,bg,fg){
+      var c=document.createElement('canvas'); c.width=c.height=160; var g=c.getContext('2d');
+      var grd=g.createLinearGradient(0,0,160,160); grd.addColorStop(0,bg); grd.addColorStop(1,'#10101c'); g.fillStyle=grd; g.beginPath(); g.arc(80,80,78,0,6.29); g.fill();
+      g.strokeStyle='rgba(255,255,255,0.85)'; g.lineWidth=5; g.beginPath(); g.arc(80,80,71,0,6.29); g.stroke();
+      g.fillStyle=fg; g.textAlign='center'; g.textBaseline='middle'; g.shadowColor=fg; g.shadowBlur=12;
+      g.font='900 '+(k.length>2?42:58)+'px Arial'; g.fillText(k,80,68);
+      g.shadowBlur=0; g.font='700 16px Arial'; g.fillText(name.toUpperCase(),80,118);
+      return new THREE.CanvasTexture(c);
     }
-    // unspooling film strip: small dark frames along a curve
-    var strip=new THREE.Group(); scene.add(strip);
-    for(var j=0;j<14;j++){ var tt=j/13; var fx=-0.2+tt*4.6, fy=-1.35+Math.sin(tt*4.2)*0.55 - tt*0.2;
-      var fr=new THREE.Mesh(new THREE.BoxGeometry(0.42,0.56,0.04),stdMat(0x141428)); fr.position.set(fx,fy, -0.2+Math.sin(tt*3)*0.2); fr.rotation.set(0.15,tt*0.7,Math.sin(tt*4.2)*0.3); strip.add(fr);
-      var eg=new THREE.LineSegments(new THREE.EdgesGeometry(fr.geometry),new THREE.LineBasicMaterial({color:j%2?CYAN:VIOLET})); eg.position.copy(fr.position); eg.rotation.copy(fr.rotation); strip.add(eg);
-    }
-    var mx=0,tx=0; cv.parentElement.addEventListener('mousemove',function(e){ var b=cv.getBoundingClientRect(); tx=((e.clientX-b.left)/b.width-0.5)*2; });
+    var TOOLS=[['Pr','Premiere','#3b1573','#d9b8ff'],['Ae','After FX','#2a1a5e','#c9ccff'],['Cc','CapCut','#151515','#ffffff'],['Am','Alight','#0d5c33','#a8ffc9'],['Cv','Canva','#0e5a73','#b3ecff'],['n8n','n8n \u00B7 AI','#5c1a2e','#ffc2d1']];
+    var chips=[];
+    TOOLS.forEach(function(tool,i){
+      var tex=badgeTex(tool[0],tool[1],tool[2],tool[3]); tex.colorSpace=THREE.SRGBColorSpace;
+      var faceM=new THREE.MeshStandardMaterial({map:tex,transparent:true,emissive:0xffffff,emissiveMap:tex,emissiveIntensity:0.5,roughness:0.35,metalness:0.25});
+      var edgeM=glassMat(0x9fb4ff,0.35);
+      var m=new THREE.Mesh(new THREE.BoxGeometry(0.8,0.8,0.09),[edgeM,edgeM,edgeM,edgeM,faceM,edgeM]);
+      deck.add(m); chips.push({m:m,ph:i/TOOLS.length*Math.PI*2});
+    });
+    // editing timeline: glass track, coloured clips, sweeping playhead
+    var tlG=new THREE.Group(); tlG.position.set(0,-1.62,0.15); deck.add(tlG);
+    tlG.add(new THREE.Mesh(new THREE.BoxGeometry(6.6,0.52,0.05),glassMat(0x14142a,0.5)));
+    var CLIPS=[[LIME,0.95],[CYAN,0.7],[VIOLET,1.15],[PINK,0.62],[GOLD,0.85],[CYAN,1.05],[LIME,0.66]];
+    var clips=[], cx=-3.14;
+    CLIPS.forEach(function(cd2){ var w=cd2[1]; var cm=new THREE.MeshStandardMaterial({color:cd2[0],emissive:cd2[0],emissiveIntensity:0.35,roughness:0.4,metalness:0.2});
+      var b=new THREE.Mesh(new THREE.BoxGeometry(w,0.34,0.1),cm); b.position.set(cx+w/2,0,0.06); tlG.add(b); clips.push({m:b,mat:cm,x:cx+w/2}); cx+=w+0.09; });
+    var head=new THREE.Group(); tlG.add(head);
+    head.add(new THREE.Mesh(new THREE.BoxGeometry(0.045,0.62,0.05),new THREE.MeshBasicMaterial({color:0xffffff})));
+    var htri=new THREE.Mesh(new THREE.ConeGeometry(0.11,0.18,4),new THREE.MeshBasicMaterial({color:LIME})); htri.rotation.z=Math.PI; htri.position.y=0.42; head.add(htri);
+    // floating keyframe diamonds
+    var dias=[];
+    for(var di=0;di<(SMALL?4:6);di++){ var dm=new THREE.Mesh(new THREE.OctahedronGeometry(0.085),new THREE.MeshStandardMaterial({color:di%2?GOLD:CYAN,emissive:di%2?GOLD:CYAN,emissiveIntensity:0.8,roughness:0.25,metalness:0.3})); deck.add(dm); dias.push({m:dm,sp:0.1+(di%3)*0.045,ph:di*1.05,x:-3+di*1.2+(di%2)*0.3}); }
+    // sparkle dust
+    var pn=SMALL?36:70, pgeo=new THREE.BufferGeometry(), ppos=new Float32Array(pn*3);
+    for(var qi=0;qi<pn;qi++){ ppos[qi*3]=(Math.random()-0.5)*7.4; ppos[qi*3+1]=(Math.random()-0.5)*3.6; ppos[qi*3+2]=-0.6+Math.random()*1.1; }
+    pgeo.setAttribute('position',new THREE.BufferAttribute(ppos,3));
+    var pts=new THREE.Points(pgeo,new THREE.PointsMaterial({color:0xcfe8ff,size:0.045,transparent:true,opacity:0.65})); deck.add(pts);
+    var mx=0,tx=0,my=0,ty=0, tapPulse=0;
+    function ptr(e){ var b=cv.getBoundingClientRect(); tx=((e.clientX-b.left)/Math.max(b.width,1)-0.5)*2; ty=((e.clientY-b.top)/Math.max(b.height,1)-0.5)*2; }
+    cv.parentElement.addEventListener('mousemove',ptr);
+    cv.parentElement.addEventListener('touchmove',function(e){ if(e.touches&&e.touches[0]) ptr(e.touches[0]); },{passive:true});
+    /* Unified pointer tracking (touch drag + mouse) plus a tap reaction:
+       tapping the deck punches the glass disc up with a lime rim flash
+       and a badge swell that eases back — the loop never stops. */
+    cv.parentElement.addEventListener('pointermove',ptr,{passive:true});
+    cv.parentElement.addEventListener('pointerdown',function(e){ ptr(e); tapPulse=1; },{passive:true});
+    cv.parentElement.addEventListener('mouseleave',function(){ tx=0; ty=0; });
     function rs(){ sizeTo(r,cam,cv.parentElement); } rs(); addEventListener('resize',rs);
     var cl=new THREE.Clock();
-    (function anim(){ requestAnimationFrame(anim); if(!vis.visible) return; var t=cl.getElapsedTime(); mx+=(tx-mx)*0.05;
-      reel.rotation.z=-t*0.55; reel.rotation.y=mx*0.5; strip.position.y=Math.sin(t*1.2)*0.08; strip.rotation.y=mx*0.2;
+    (function anim(){ requestAnimationFrame(anim); if(!vis.visible) return; var t=cl.getElapsedTime(); mx+=(tx-mx)*0.05; my+=(ty-my)*0.05;
+      deck.rotation.y=mx*0.32+Math.sin(t*0.22)*0.05; deck.rotation.x=-my*0.16+Math.sin(t*0.3)*0.02;
+      tapPulse=Math.max(0,tapPulse-0.028);
+      discG.rotation.z=t*0.25; discG.scale.setScalar(1+tapPulse*0.13); rim.material.emissiveIntensity=0.85+tapPulse*1.7; halo.rotation.z=-t*0.08;
+      pulses.forEach(function(pm2,i){ var ph=((t*0.45)+i/3)%1; var s=1+ph*0.85; pm2.scale.set(s,s,1); pm2.material.opacity=0.32*(1-ph); });
+      chips.forEach(function(ch){ var a=ch.ph+t*0.35; var sn=Math.sin(a); ch.m.position.set(Math.cos(a)*2.55,0.32+sn*1.28,sn*0.55); ch.m.rotation.z=-a; ch.m.rotation.y=Math.cos(a)*0.35; var cs=(0.92+ (sn*0.5+0.5)*0.16)*(1+tapPulse*0.22); ch.m.scale.set(cs,cs,cs); });
+      var hx=-3.25+((t*0.14)%1)*6.5; head.position.x=hx;
+      clips.forEach(function(cp){ var dd=Math.abs(cp.x-hx); cp.mat.emissiveIntensity=0.3+Math.max(0,1-dd/0.85)*0.75; });
+      dias.forEach(function(da){ var yy=-1.05+((t*da.sp+da.ph)%2.9); da.m.position.set(da.x,yy,0.5); da.m.rotation.y=t*1.4+da.ph; da.m.rotation.x=t*0.7; });
+      pts.rotation.y=t*0.02;
       r.render(scene,cam); })();
   })();
 
@@ -2564,9 +2867,10 @@ document.getElementById('hireForm').addEventListener('submit', function(e){
       var box=cv.closest('.mini3d'); if(box) box.classList.add('nogl');
     });
     var wrap=document.getElementById('charCompanion');
-    if(wrap){ wrap.classList.add('nogl'); wrap.style.left='auto'; wrap.style.right='8px'; wrap.style.top='auto'; wrap.style.bottom='8px'; wrap.style.transform='none';
-      var bubble=document.getElementById('charBubble');
-      wrap.addEventListener('click',function(){ if(!bubble) return; bubble.textContent='Hi! Main Yash ka edit buddy hoon'; bubble.classList.add('show'); setTimeout(function(){ bubble.classList.remove('show'); },3500); });
+    if(wrap){ /* No 3D library at all: the companion is Yash's robot or
+       nothing (the old cartoon fallback was removed at his request), so
+       hide the empty wrap rather than docking a stand-in character. */
+      wrap.style.display='none';
     }
   }
   if(document.readyState==='complete') setTimeout(markDead,1500);
@@ -2574,5 +2878,365 @@ document.getElementById('hireForm').addEventListener('submit', function(e){
 })();
 </script>
 
+<script>
+/* ============ AUTOPLAY PREVIEWS (Canva-style) ============
+   Every Work tile carries a silent, looping preview video under its poster.
+   The preview only loads/plays while the tile is on screen, pauses when it
+   scrolls away, when the tab is hidden, or while the lightbox is open.
+   Tapping a tile still opens the lightbox, which plays the full original
+   from the start with sound (existing lightbox behaviour, unchanged).
+   The showreel gets the same treatment: silent loop preview, tap the
+   overlay for a full watch from 0:00 with sound and controls.
+   HARDENED (Nov 2026): an earlier version bailed out completely when the
+   browser reported Data Saver or reduced-motion, and gave up forever when
+   a single play() call was rejected — in-app webviews and gesture-gated
+   browsers reject the first programmatic play(), so on the owner's phone
+   every tile sat on its poster and nothing ever looped. The previews are
+   the point of this page (the owner asked for them explicitly), so there
+   is no bail-out now: playback is retried on canplay, on the first touch
+   or key press anywhere, after a load error, and by a watchdog that
+   restarts any on-screen preview found paused.
+   INSTANT-START PREVIEWS, CANVA-STYLE (Nov 2026): the owner's benchmark
+   is his Canva HYPER page, where every tile is already playing smoothly
+   the moment it scrolls into view. Canva gets that from web-optimised
+   streaming encodes, and so does this page now: each tile loops a
+   preview encode of the same edit (assets/preview-*.mp4 — same picture,
+   same duration, encoded at tile size with faststart and no audio
+   track, since previews are muted anyway), which is several times
+   lighter than the original and starts almost immediately. Nothing a
+   client watches on purpose is reduced: a tap still opens the FULL
+   original file (data-video-src) with sound from the start, and the
+   showreel's full watch still switches to the original (data-full-src).
+   Loading discipline does the rest: downloads run through a strict
+   nearest-first queue (max 2 at a time on touch devices, 3 on desktop —
+   fewer parallel streams means each one reaches a playable buffer
+   sooner instead of three streams crawling at a third of the connection
+   each), tiles start downloading up to 1200px before they scroll into
+   view so the preview is already moving when the visitor arrives,
+   EVERY tile on screen decodes and plays together (no on-screen tile
+   is benched to its poster — the owner's explicit rule), off-screen
+   previews pause, and a tile only releases its stream once
+   it is a long way off screen (1800px), so normal up/down scrolling
+   never throws away a finished download and starts it again from zero.
+   While the lightbox is open, preview downloads that have not produced
+   a frame yet are cancelled outright, so the video the visitor actually
+   tapped gets the whole connection. The showreel preview starts
+   buffering as soon as the page has loaded, for the same reason. */
+(function(){
+  var allPaused = false;
+  var isCoarse = !!(window.matchMedia && window.matchMedia('(pointer:coarse)').matches);
+  var MAX_LOAD = isCoarse ? 3 : 4; /* preview downloads running at once */
+  /* EVERY tile on screen plays — Yash's explicit rule (Nov 2026): no
+     visible tile may sit frozen on its poster while its neighbours play.
+     The old decoder cap (4 touch / 6 desktop) did exactly that benching,
+     so the play cap is now effectively the whole gallery; the inView
+     gate still bounds live decoders to the tiles actually on screen
+     (a handful at any scroll position), and off-screen previews still
+     pause and unload as before. */
+  var MAX_PLAY = 24; /* all visible tiles play together */
+
+  /* --- Work gallery tiles --- */
+  var items = [];
+  var loadQueue = [];
+  var loadingCount = 0;
+  document.querySelectorAll('#workGrid .video-tile').forEach(function(tile){
+    /* The tile loops its web-optimised preview encode (data-preview-src:
+       same edit, tile-size, faststart, silent) so it starts the moment
+       it scrolls into view, Canva-style. The full original stays in
+       data-video-src and is what a tap opens in the lightbox. */
+    var src = tile.getAttribute('data-preview-src') || tile.getAttribute('data-video-src');
+    var poster = tile.getAttribute('data-video-poster');
+    if(!src && tile.id === 'workReelTile'){ src = 'assets/preview-showreel.mp4'; poster = 'assets/poster.jpg'; }
+    if(!src) return;
+    var thumb = tile.querySelector('.thumb');
+    if(!thumb) return;
+    var v = document.createElement('video');
+    v.className = 'thumb-preview';
+    v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true;
+    v.setAttribute('playsinline',''); v.setAttribute('muted','');
+    v.setAttribute('aria-hidden','true'); v.tabIndex = -1;
+    v.preload = 'none';
+    if(poster) v.poster = poster;
+    v.setAttribute('data-pv-src', src);
+    var img = thumb.querySelector('img');
+    if(img && img.nextSibling) thumb.insertBefore(v, img.nextSibling);
+    else thumb.insertBefore(v, thumb.firstChild);
+    var badge = document.createElement('span');
+    badge.className = 'pv-badge'; badge.setAttribute('aria-hidden','true');
+    badge.textContent = 'Preview · Muted';
+    thumb.appendChild(badge);
+    var item = {tile:tile, thumb:thumb, video:v, assigned:false, ready:false,
+                loading:false, queued:false, inLoad:false, inView:false,
+                allowed:false, errRetries:0};
+    v.addEventListener('playing', function(){ thumb.classList.add('pv-on'); });
+    v.addEventListener('pause', function(){ thumb.classList.remove('pv-on'); });
+    /* A rejected or stalled first play() must not be final: retry as soon
+       as data is ready, and once after a load error. */
+    v.addEventListener('canplay', function(){ markReady(item); if(item.allowed) playItem(item); });
+    v.addEventListener('loadeddata', function(){ markReady(item); if(item.allowed) playItem(item); });
+    v.addEventListener('error', function(){
+      if(item.loading){ item.loading = false; loadingCount--; processQueue(); }
+      if(!item.assigned || item.errRetries >= 2) return;
+      item.errRetries++;
+      setTimeout(function(){
+        if(!item.inLoad) return;
+        item.assigned = false; item.ready = false;
+        queueLoad(item);
+      }, 1500);
+    });
+    items.push(item);
+  });
+
+  function markReady(item){
+    item.ready = true;
+    if(item.loading){ item.loading = false; loadingCount--; processQueue(); }
+  }
+  function distToCentre(item){
+    var r = item.tile.getBoundingClientRect();
+    var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    var dx = cx - window.innerWidth / 2, dy = cy - window.innerHeight / 2;
+    return Math.sqrt(dx * dx + dy * dy);
+  }
+  function assignSrc(item){
+    item.queued = false;
+    item.assigned = true; item.loading = true; item.loadSince = Date.now(); loadingCount++;
+    item.video.preload = 'auto';
+    item.video.src = item.video.getAttribute('data-pv-src');
+    item.video.load();
+  }
+  function queueLoad(item){
+    if(item.assigned || item.queued) return;
+    /* Always go through the queue, even when a slot is free: processQueue
+       hands slots to the tile nearest the screen centre, so a tile the
+       visitor is about to look at is never stuck behind one further away
+       that merely happened to be observed first. */
+    item.queued = true; loadQueue.push(item);
+    processQueue();
+  }
+  function processQueue(){
+    if(allPaused) return; /* lightbox open: no new preview downloads */
+    while(loadingCount < MAX_LOAD && loadQueue.length){
+      var best = 0;
+      for(var i = 1; i < loadQueue.length; i++){
+        if(distToCentre(loadQueue[i]) < distToCentre(loadQueue[best])) best = i;
+      }
+      var item = loadQueue.splice(best, 1)[0];
+      item.queued = false;
+      if(!item.inLoad) continue;
+      assignSrc(item);
+    }
+  }
+  /* A tile far off screen gives its file back: pending download cancelled,
+     buffered data released, decoder freed for the tiles on screen. */
+  function unloadItem(item){
+    if(item.loading){ item.loading = false; loadingCount--; }
+    if(item.queued){
+      item.queued = false;
+      var qi = loadQueue.indexOf(item); if(qi >= 0) loadQueue.splice(qi, 1);
+    }
+    if(item.assigned){
+      item.video.pause();
+      item.video.removeAttribute('src');
+      item.video.load();
+      item.assigned = false; item.ready = false;
+    }
+    item.allowed = false;
+    processQueue();
+  }
+  function playItem(item){
+    if(allPaused || document.hidden || !item.inView || !item.allowed) return;
+    if(item.tile.classList.contains('work-hide')) return;
+    if(!item.assigned){ queueLoad(item); return; }
+    if(!item.video.paused && !item.video.ended) return;
+    /* Re-assert the muted/inline state every attempt: some webviews reset
+       it, and an unmuted video is exactly what autoplay policies block. */
+    item.video.muted = true; item.video.playsInline = true;
+    var p = item.video.play();
+    if(p && p.catch) p.catch(function(){ /* the watchdog + gesture kick retry */ });
+  }
+  function stopItem(item){ if(!item.video.paused) item.video.pause(); }
+
+  /* Which on-screen tiles may decode: ALL of them (MAX_PLAY covers the
+     whole gallery). The inView set is naturally only a handful of tiles
+     at any scroll position, so every visible preview plays together and
+     none is left sitting on its poster. */
+  function updatePlayback(){
+    var cands = [];
+    items.forEach(function(item){
+      if(item.inView && !item.tile.classList.contains('work-hide')) cands.push(item);
+    });
+    cands.sort(function(a, b){ return distToCentre(a) - distToCentre(b); });
+    var allowed = cands.slice(0, MAX_PLAY);
+    items.forEach(function(item){
+      item.allowed = allowed.indexOf(item) >= 0;
+      if(item.allowed){ queueLoad(item); playItem(item); }
+      else stopItem(item);
+    });
+  }
+
+  if('IntersectionObserver' in window){
+    var loadIO = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        for(var i = 0; i < items.length; i++){
+          if(items[i].tile === e.target){
+            items[i].inLoad = e.isIntersecting;
+            if(e.isIntersecting) queueLoad(items[i]);
+            break;
+          }
+        }
+      });
+    }, {threshold: 0, rootMargin: '1200px 0px 1200px 0px'});
+    var viewIO = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        for(var i = 0; i < items.length; i++){
+          if(items[i].tile === e.target){
+            items[i].inView = e.isIntersecting;
+            if(!e.isIntersecting) stopItem(items[i]);
+            break;
+          }
+        }
+      });
+      updatePlayback();
+    }, {threshold: 0.08, rootMargin: '0px'});
+    var farIO = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting) return;
+        for(var i = 0; i < items.length; i++){
+          if(items[i].tile === e.target){ unloadItem(items[i]); break; }
+        }
+      });
+    }, {threshold: 0, rootMargin: '1800px 0px 1800px 0px'});
+    items.forEach(function(item){
+      loadIO.observe(item.tile); viewIO.observe(item.tile); farIO.observe(item.tile);
+    });
+  } else {
+    items.forEach(function(item){ item.inLoad = true; item.inView = true; queueLoad(item); });
+    updatePlayback();
+  }
+
+  /* --- Showreel preview --- */
+  var reel = document.getElementById('reelVideo');
+  var ov = document.getElementById('playOverlay');
+  var reelVisible = false;
+  var reelPvSrc = reel ? reel.getAttribute('src') : null; /* the element's own src is the light preview encode; a full watch swaps to the original in data-full-src */
+  function reelPlay(){
+    if(!reel || !reel.muted || allPaused || document.hidden) return;
+    var p = reel.play(); if(p && p.catch) p.catch(function(){});
+  }
+  if(reel && ov){
+    ov.classList.add('previewing');
+    var hint = document.createElement('span');
+    hint.className = 'reel-sound-hint'; hint.setAttribute('aria-hidden','true');
+    hint.textContent = 'Preview · Tap for sound';
+    ov.appendChild(hint);
+    if('IntersectionObserver' in window){
+      var rio = new IntersectionObserver(function(es){
+        es.forEach(function(e){
+          reelVisible = e.isIntersecting;
+          if(!reel.muted) return;
+          if(e.isIntersecting) reelPlay(); else reel.pause();
+        });
+      }, {threshold: 0.2});
+      rio.observe(reel);
+    } else { reelVisible = true; reelPlay(); }
+    reel.addEventListener('canplay', function(){ if(reelVisible) reelPlay(); });
+    /* Start buffering the showreel preview as soon as the page has
+       loaded instead of waiting until it scrolls into view: it is the
+       first video a visitor reaches, so it should already be playing
+       when they arrive at it. Only in muted preview mode — never touch
+       a full watch in progress. */
+    function warmReel(){ if(reel.muted){ reel.preload = 'auto'; try{ reel.load(); }catch(e){} } }
+    if(document.readyState === 'complete') warmReel();
+    else addEventListener('load', warmReel);
+    document.addEventListener('reel:back-to-preview', function(){
+      if(reelPvSrc && reel.getAttribute('src') !== reelPvSrc) reel.src = reelPvSrc;
+      reel.muted = true; reel.loop = true; reel.removeAttribute('controls');
+      ov.classList.add('previewing');
+      if(reelVisible) reelPlay();
+    });
+  }
+
+  /* --- Global pause / resume --- */
+  function pauseAll(){
+    allPaused = true;
+    items.forEach(function(item){
+      stopItem(item);
+      /* While the lightbox is open, the tapped video is the only one that
+         matters: cancel preview downloads that have not produced a frame
+         yet (pause() alone does not stop a download — it keeps fetching
+         in the background and competes with the full watch). Previews
+         that are already ready keep their buffer and just stay paused;
+         cancelled ones re-queue on resume. */
+      if(item.loading && !item.ready) unloadItem(item);
+    });
+    if(reel && reel.muted) reel.pause();
+  }
+  function resumeAll(){
+    allPaused = false;
+    if(document.hidden) return;
+    items.forEach(function(item){ if(item.inLoad) queueLoad(item); });
+    updatePlayback();
+    if(reelVisible) reelPlay();
+  }
+  document.addEventListener('pv:pause', pauseAll);
+  document.addEventListener('pv:resume', resumeAll);
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden){
+      items.forEach(stopItem);
+      if(reel && reel.muted) reel.pause();
+    } else if(!allPaused){
+      updatePlayback();
+      if(reelVisible) reelPlay();
+    }
+  });
+  /* Category filter: tiles hidden by the filter must not keep playing. */
+  document.querySelectorAll('.fbtn').forEach(function(b){
+    b.addEventListener('click', function(){
+      setTimeout(function(){
+        items.forEach(function(item){
+          if(item.tile.classList.contains('work-hide')) stopItem(item);
+        });
+        updatePlayback();
+      }, 60);
+    });
+  });
+
+  /* --- Self-healing: gesture kick + watchdog ---
+     Gesture-gated browsers (in-app webviews, Data Saver) refuse the first
+     programmatic play() but allow it inside/after a real user gesture, so
+     every first touch, tap or key press retries all on-screen previews.
+     The watchdog covers the rest: a preview that stalled, was interrupted
+     by a racing pause(), or finished buffering late gets restarted while
+     it sits on screen. Both respect the lightbox pause (pv:pause), so
+     the cure never becomes a new jank source. */
+  function kickAll(){
+    if(allPaused || document.hidden) return;
+    updatePlayback();
+    if(reelVisible) reelPlay();
+  }
+  ['pointerdown','touchstart','keydown'].forEach(function(ev){
+    document.addEventListener(ev, kickAll, {passive:true});
+  });
+  setInterval(function(){
+    if(allPaused || document.hidden) return;
+    updatePlayback();
+    processQueue();
+    var now = Date.now();
+    items.forEach(function(item){
+      /* A download that produces no frame for 9 s is stalled, not slow:
+         release it and re-queue so a visible tile never sits on its
+         poster indefinitely while its neighbours play. */
+      if(item.loading && item.loadSince && now - item.loadSince > 9000 && item.errRetries < 3){
+        item.errRetries++;
+        unloadItem(item);
+        if(item.inLoad) queueLoad(item);
+        return;
+      }
+      if(item.allowed && item.inView && item.ready && item.video.paused) playItem(item);
+    });
+    if(reel && reelVisible && reel.muted && reel.paused) reelPlay();
+  }, 1500);
+})();
+</script>
 </body>
 </html>
